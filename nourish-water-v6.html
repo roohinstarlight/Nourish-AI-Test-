@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F4F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W5qBMCvtIgSDuiAYtcRhBDblMkS5Ugff20JbQp2T38U='; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src https://api.nal.usda.gov https://world.openfoodfacts.org https://nourish-api.n-ali1.workers.dev; font-src 'self'; object-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<title>Nourish</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Nourish">
+<style>
+:root{--paper:#F6F4F0;--surface:#FDFBF8;--ink:#242e28;--muted:#65746a;--sage:#244737;--pale:#e8eee6;--line:#DFDDD5;--shadow:0 8px 28px #25362b09}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,input,select,textarea{min-width:0}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bb7a0;outline-offset:2px}main{max-width:760px;margin:auto;padding:0 20px 96px}header{padding:32px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font:clamp(28px,6.7vw,44px)/1.05 Georgia,serif;letter-spacing:-1.6px;margin:0}.mark{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:var(--sage);color:white;font:25px Georgia}.muted,small{color:var(--muted)}h2{font:26px/1.15 Georgia,serif;letter-spacing:-.5px;margin:0 0 16px}h3{font-size:16px;margin:18px 0 8px}p{margin:8px 0 12px}.eyebrow{font:600 11px/1.2 system-ui;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}.hero{background:#244737;color:#fff}.hero .eyebrow,.hero .muted,.hero small{color:#c7d9cb}.hero h2{margin:0 0 10px}.hero .value{font:52px/1 Georgia;letter-spacing:-2px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.metric{background:#3C5C49;border:1px solid #ffffff1e;border-radius:12px;padding:12px}.metric strong{display:block;font:24px Georgia;letter-spacing:-.4px}.metric span{font-size:12px;color:#d4e0d5}label{display:block;font-weight:600;font-size:13px;margin:10px 0 0}input,select,textarea{display:block;width:100%;border:1px solid #ccd3c7;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);margin-top:5px}input[type=file]{padding:8px;font-size:13px}input[type=checkbox]{display:inline;width:auto;accent-color:var(--sage);margin-right:7px}textarea{resize:vertical;min-height:85px}button{border:0;border-radius:11px;padding:12px 16px;color:white;background:var(--sage);font-weight:650;min-height:42px}.action{width:100%;margin-top:16px}.secondary{background:var(--pale);color:var(--ink)}.plain{background:transparent;color:var(--sage);text-decoration:underline;padding:6px;min-height:32px}.tiny{font-size:13px;min-height:34px;padding:7px 10px}.chip{background:#f0f2ed;padding:5px 9px;border-radius:8px;font:12px system-ui;color:var(--sage)}.tabs{display:flex;gap:5px;background:#F6F4F0;padding:5px;border-radius:14px;overflow:auto}.tabs button{white-space:nowrap;background:none;color:var(--muted);flex:1;padding:10px 8px;font-size:13px}.tabs button.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 7px #25362b10}.dayrow{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.dayrow label{margin:0}.dayrow input{width:auto;margin:0}.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.entry:last-child{border:0}.entry b{overflow-wrap:anywhere}.entry .right{white-space:nowrap;text-align:right}.empty{color:var(--muted);padding:12px 0}.summary{background:var(--pale);padding:16px;border-radius:12px;margin:16px 0 0}.summary strong{font:28px Georgia}.status{min-height:20px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.error{color:#a33c29}.photo{display:block;max-width:100%;max-height:250px;object-fit:contain;border-radius:12px;margin-top:12px;background:#eee}.photo[hidden], [hidden]{display:none!important}details{border-top:1px solid var(--line);padding:12px 0;margin:12px 0}summary{cursor:pointer;color:var(--sage);font-weight:650}footer{font-size:12px;color:var(--muted);text-align:center;padding:18px}.hr{border:0;border-top:1px solid var(--line);margin:18px 0}.compact{margin:0}.notice{padding:12px;border-radius:12px;background:#f2efe5;font-size:13px}.inline-form{display:flex;gap:8px;align-items:flex-end}.inline-form label{flex:1}.inline-form button{margin-bottom:0}.small-control{max-width:180px}.history-date{font-weight:650;color:var(--sage);margin-top:16px}.progresslist{display:grid;gap:8px}.progressrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.footer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer-actions button{font-size:13px}.fit{min-width:0;flex:1}@media(max-width:480px){main{padding:0 14px 72px}.panel{padding:17px}.tabs button{font-size:12px;padding:9px 7px}.grid{gap:8px}.entry{gap:8px}.entry .right{font-size:13px}.footer-actions{grid-template-columns:1fr}.brand{letter-spacing:-1px}}@media(prefers-reduced-motion:no-preference){button:hover{filter:brightness(.98)}}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.activity-options{border:0;padding:0;margin:0;min-width:0}.activity-option{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:550;cursor:pointer}.activity-option:has(input:checked){background:var(--pale);border-color:#91ae98}.activity-option input[type=checkbox]{appearance:auto;flex-shrink:0;width:21px;height:21px;padding:0;margin:0;accent-color:var(--sage)}.activity-stat{display:flex;flex-direction:column;gap:3px;padding:14px;background:var(--pale);border-radius:12px}.activity-stat strong{font:30px Georgia;color:var(--sage)}.activity-stat span{font-size:13px;color:var(--muted)}.activity-summary{margin:10px 0}.activity-summary .chip{display:inline-block;margin:3px 5px 3px 0;font-size:13px}.activity-summary .muted{margin-top:6px}@media(max-width:530px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{font-size:13px}}
+.search-row{display:flex;gap:8px;align-items:flex-end}.search-row label{flex:1;margin-top:0}.search-row button{white-space:nowrap;min-height:46px}.search-results{display:grid;gap:9px;margin-top:10px}.food-result{border:1px solid var(--line);padding:13px;border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between}.food-result .fit{overflow-wrap:anywhere}.food-result b{line-height:1.35;display:block}.food-result .muted{font-size:12px;margin-top:4px}.food-result button{flex-shrink:0}.source-link{color:var(--sage);text-decoration:underline}.food-result.selected{border-color:#91ae98;background:var(--pale)}@media(max-width:380px){.food-result{gap:7px;padding:11px}.food-result button{padding:9px 10px}}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.category-button{background:#f2f4ee;color:var(--ink);border:1px solid var(--line);text-align:left;padding:10px;font-weight:650;min-height:72px;line-height:1.25}.category-button[aria-pressed=true]{background:var(--pale);border-color:#91ae98}.category-icon{display:block;font-size:22px;margin-bottom:5px}.dish-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 13px}.dish-choice{background:var(--surface);color:var(--sage);border:1px solid var(--line);font-size:13px;padding:7px 10px;min-height:34px}.dish-choice:hover{background:var(--pale)}.food-actions{display:flex;flex-direction:column;gap:5px}.favorite-button{background:transparent;color:var(--sage);border:1px solid var(--line);font-size:12px;padding:7px 9px;min-height:32px}.favorite-button[aria-pressed=true]{background:var(--pale)}.food-result.selected{background:var(--pale);border-color:#91ae98}.selected-item{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0}.selected-item-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.selected-item-header b{overflow-wrap:anywhere}.selected-nutrition{margin:9px 0 0;font-size:13px;color:var(--muted)}.selection-link{display:block;width:100%;margin:10px 0 0}.selected-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.selected-grid label{margin-top:8px}.small-select{font-size:14px}.section-title{margin:16px 0 8px}.food-search-controls{margin-top:18px}.quick-food-note{margin:8px 0;font-size:13px}.privacy-list{padding-left:20px}.privacy-list li{margin:8px 0}.danger{background:#f7e7e3;color:#852f20;border:1px solid #e7bdb5}.security-note{border-left:4px solid var(--sage);padding:10px 12px;background:var(--pale);border-radius:0 10px 10px 0}.lock-screen{position:fixed;inset:0;z-index:1000;background:var(--paper);display:grid;place-items:center;padding:20px}.lock-card{width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}.lock-card h1{font:36px Georgia;margin:0 0 8px}.lock-badge{display:inline-block;background:var(--pale);color:var(--sage);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}.vault-controls button{margin-top:10px}button:disabled{opacity:.6;cursor:not-allowed}.calorie-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.calorie-stat{border-radius:12px;padding:13px;background:#3C5C49;border:1px solid #ffffff1e}.calorie-stat span{display:block;font-size:12px;color:#d4e0d5}.calorie-stat strong{display:block;font:clamp(25px,7vw,36px) Georgia;margin-top:3px}.calorie-stat small{font:12px system-ui}.log-calorie-panel{background:var(--pale);border-color:#cad7ca}.log-calorie-panel .calorie-stat{background:var(--surface);border-color:var(--line)}.log-calorie-panel .calorie-stat span{color:var(--muted)}.log-calorie-panel .calorie-stat strong{color:var(--sage)}@media(max-width:450px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-button{padding:8px;font-size:12px;min-height:65px}.food-result{align-items:flex-start}.food-actions{min-width:88px}.food-result b{font-size:14px}.calorie-grid{gap:6px}.calorie-stat{padding:10px 7px}.calorie-stat strong{font-size:24px}}
+.direct-food{display:block}.direct-controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}.direct-controls label{margin-top:8px}.direct-feedback{margin:8px 0}.direct-food .direct-log{white-space:nowrap;min-height:46px}.direct-food .flex{gap:8px}@media(max-width:380px){.direct-controls{grid-template-columns:1fr 1fr}.direct-controls .direct-log{grid-column:1/-1;width:100%}}
+.entry-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.entry-mode button{border:1px solid var(--line);font-size:14px;min-height:46px}.entry-mode button[aria-pressed=true]{background:var(--sage);color:white;border-color:var(--sage)}.weight-panel{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--pale)}.weight-panel p{font-size:14px}.weight-panel .action{margin-top:8px;text-align:left;padding-left:0}
+.weight-panel #weight-match{margin:10px 0 0;font-size:14px}.weight-panel #weight-find{margin-top:8px;text-align:center}.weight-panel #weight-custom{margin-top:5px}.weight-panel #custom-weight-details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.tabs button.active{background:#244737;color:#FDFBF8}.brand{color:#244737}
+.alternative-log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.alternative-log button{font-size:12px;padding:10px 4px;min-height:52px;border:1px solid var(--line)}#simple-total{background:#244737;color:#fff}#simple-total .muted{color:#fff}#entry-details{margin-top:12px}#find-food-panel{margin-top:12px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Match Today palette on Log Food calorie summary only. */
+.log-calorie-panel{background:#244737;border-color:#244737;color:#F6F4F0}
+.log-calorie-panel .calorie-stat{background:#3C5C49;border-color:#526E5C;color:#F6F4F0}
+.log-calorie-panel .calorie-stat span,.log-calorie-panel .calorie-stat strong,.log-calorie-panel .calorie-stat small,.log-calorie-panel .eyebrow,.log-calorie-panel .muted,.log-calorie-panel #open-daily-goals{color:#F6F4F0}
+
+.water-panel{background:#244737;color:#F6F4F0}.water-panel summary{cursor:pointer}.water-panel summary b{font-size:20px}.water-panel #water-summary{font-size:26px;font-weight:bold;margin:10px 0}.water-panel progress{width:100%;height:12px;accent-color:#C1D7C8}.water-panel #water-remaining{font-size:13px;margin:6px 0}.water-panel button{background:#3C5C49;color:#F6F4F0;border:1px solid #789080}.water-panel label{color:#F6F4F0}.water-buttons{display:flex;gap:8px;margin:14px 0}.water-buttons button{flex:1}.water-panel form{margin-top:12px}.water-panel .entry{color:#F6F4F0}.water-panel input,.water-panel select{color:#244737;background:#FDFBF8}#food-fold summary{cursor:pointer;margin:12px 0;color:#244737;font-weight:600}
+.water-panel summary,.water-panel summary b,.water-panel #water-summary,.water-panel #water-remaining,.water-panel #water-status{color:#F6F4F0}
+.water-panel details{border-top:0;margin:0;padding:0}
+
+.food-panel #food-fold,.water-panel #water-fold{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.food-panel #food-fold summary{margin:0;font-weight:600}
+.water-panel{background:var(--surface);color:#244737}
+.water-panel summary,.water-panel #water-summary,.water-panel #water-remaining,.water-panel #water-status,.water-panel label,.water-panel .entry{color:#244737}
+.water-panel #water-summary{display:inline;font-size:inherit;font-weight:600;margin:0}
+.water-panel progress{display:block;width:100%;height:8px;margin:10px 0 5px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#E2E9E3;accent-color:#3C5C49}
+.water-panel progress::-webkit-progress-bar{background:#E2E9E3;border-radius:8px}.water-panel progress::-webkit-progress-value{background:#3C5C49;border-radius:8px}.water-panel progress::-moz-progress-bar{background:#3C5C49;border-radius:8px}
+.water-panel #water-remaining{font-size:13px;font-weight:400;color:#526B5D;margin:0}
+.water-panel #log-water{background:#244737;border:0;color:#F6F4F0}
+</style>
+</head>
+<body>
+<div id="lock-screen" class="lock-screen" hidden>
+<section class="lock-card" aria-labelledby="lock-title"><span class="lock-badge">Encrypted diary</span><h1 id="lock-title">Unlock Nourish</h1><p>Your diary is encrypted on this device. Enter your passphrase to open it.</p><form id="unlock-form"><label>Passphrase<input id="unlock-passphrase" type="password" required autocomplete="current-password"></label><button class="action">Unlock</button></form><p id="unlock-status" class="status" role="status"></p><p class="muted">Your passphrase is never stored or sent anywhere. It cannot be recovered.</p></section>
+</div>
+<main>
+<header><div><div class="eyebrow">Food & wellness journal</div><h1 class="brand">Nourish</h1></div></header>
+<nav class="tabs" aria-label="App navigation">
+<button type="button" data-view="today" class="active">Today</button><button type="button" data-view="log">Log food</button><button type="button" data-view="exercise">Exercise</button><button type="button" data-view="recipes">Recipes</button><button type="button" data-view="history">History</button><button type="button" data-view="settings">Settings</button>
+</nav>
+<div class="dayrow"><label for="day">Diary date</label><input id="day" type="date" required></div>
+<p id="diary-confirmation" class="notice" role="status" aria-live="polite" hidden></p>
+<div id="today" class="view">
+<section class="panel hero"><div class="eyebrow">Daily nutrition</div><div id="energy"></div><div id="metrics" class="metrics"></div></section>
+<section class="panel" id="daily-goals-panel"><h2>Daily Nutrition Goals</h2><p class="muted">Set your daily calorie target here. The green summary updates immediately as you type.</p><form id="targets"><label>Daily calorie target (kcal)<input type="number" id="tcalories" min="0" step="any" inputmode="decimal" placeholder="e.g. 1500"></label><small>Use Save daily goals to keep the target on this device.</small><details><summary>Optional protein, carbohydrate, fat and fiber goals</summary><div class="grid" id="targetfields"></div></details><button type="button" id="save-targets" class="action">Save daily goals</button></form><p class="status" id="target-status" role="status"></p></section>
+<section class="panel food-panel"><div class="row"><div><h2 class="compact">Food diary</h2><p id="diary-date-label" class="muted compact"></p></div><button class="tiny" data-jump="log">+ Log food</button></div><details id="food-fold"><summary id="food-summary">0 entries · 0 kcal</summary><div id="meals"></div></details></section>
+<section class="panel water-panel"><div class="row"><h2 class="compact">Water intake</h2><button type="button" class="tiny" id="log-water">+ Log water</button></div><details id="water-fold"><summary><div id="water-summary"></div><progress id="water-progress" max="64" value="0"></progress><div id="water-remaining"></div></summary><div class="water-buttons"><button type="button" data-water="8">+ 8 oz</button><button type="button" data-water="12">+ 12 oz</button><button type="button" data-water="16">+ 16 oz</button></div><form id="water-custom"><label>Custom amount<input id="water-amount" type="number" min="0.01" step="any" required></label><label>Unit<select id="water-unit"><option value="oz">oz</option><option value="ml">ml</option><option value="l">L</option></select></label><button>Add water</button></form><div id="water-entries"></div><form id="water-goal-form"><label>Daily water goal (oz)<input id="water-goal" type="number" min="1" max="300" step="any" required></label><button>Save water goal</button></form><p id="water-status" role="status"></p></details></section>
+<section class="panel"><div class="row"><h2 class="compact">Exercise</h2><button type="button" class="tiny secondary" data-jump="exercise">Log activity</button></div><div class="activity-summary" id="today-activity"></div></section>
+</div>
+<div id="log" class="view" hidden>
+<section class="panel log-calorie-panel"><div class="eyebrow">Daily calorie plan</div><div id="log-calorie-summary"></div></section>
+<section class="panel" id="food-entry-panel"><h2>Log food</h2><p class="muted">Describe what you ate.</p><form id="meal">
+<label>Food or drink name<input id="name" required maxlength="140" placeholder="e.g. 3 rotis, 75 g chicken, 3 tbsp rice"></label>
+<button type="button" id="ai-calculate" class="action">Calculate nutrition</button><p class="muted compact">Sends only the food description to Cloudflare and Gemini. Results are estimates.</p><p id="ai-status" class="status" role="status"></p><div id="simple-results" hidden><p class="muted compact">AI estimate</p><div id="simple-total" class="summary"></div><details id="ai-breakdown"><summary>View ingredients &amp; adjust portions</summary><div id="ai-items" hidden></div></details></div><div id="other-log"><p class="muted compact" style="text-align:center">Other ways to log</p><div class="alternative-log"><button type="button" class="secondary" id="open-barcode">Barcode lookup</button><button type="button" class="secondary" id="open-label">Nutrition label</button><button type="button" class="secondary" id="open-manual">Manual entry</button></div></div><details id="entry-details"><summary>Edit nutrition &amp; portions</summary><div class="entry-mode" role="group" aria-label="Manual entry method">
+<button type="button" id="mode-total" class="secondary" aria-pressed="true">Enter nutrition directly</button>
+<button type="button" id="mode-weight" class="secondary" aria-pressed="false">Log by weight</button>
+</div>
+<div id="weight-controls" class="weight-panel" hidden>
+<div class="grid"><label>Weight eaten<input id="amount" type="number" min="0.001" step="any" inputmode="decimal" placeholder="Enter measured weight" value="1"></label><label>Weight unit<select id="amountunit"><option value="serving" selected>serving</option></select></label></div>
+<p class="muted compact">Weigh the edible food without the plate.</p>
+<p id="weight-match" class="status" role="status">Identify the food to calculate nutrition.</p>
+<div id="weight-options" class="dish-list" aria-label="Choose the food variety" hidden></div>
+<button type="button" id="weight-find" class="secondary action">Find nutrition for this food</button>
+<button type="button" id="weight-custom" class="plain action" aria-expanded="false">Enter label or custom nutrition</button>
+<div id="custom-weight-details" hidden>
+<div class="grid"><label><span id="base-label">Weight that the nutrition values describe (g)</span><input id="base" type="number" min="0.001" step="any" inputmode="decimal" value="1"></label><label>Unit of known weight<select id="unit"><option value="serving" selected hidden>Direct entry</option><option value="g">Grams (g)</option><option value="oz">Ounces (oz)</option></select></label></div>
+<p class="muted compact">For custom values only: enter a known weight and the nutrition for that amount.</p>
+</div>
+</div>
+<div id="nutrition-inputs">
+<h3 id="nutrition-heading">Nutrition for what you ate</h3>
+<div class="grid" id="fields"></div>
+<select id="source" hidden aria-hidden="true"><option value="Gemini AI estimate">Gemini AI estimate</option><option value="Manual entry" selected>Manual entry</option><option value="Nutrition label">Nutrition label</option><option value="Measured estimate">Measured estimate</option><option value="Food photo estimate" hidden>Previous photo estimate</option><option value="Barcode lookup">Barcode lookup</option><option value="Saved recipe">Saved recipe</option><option value="Built-in common food">Built-in common food</option><option value="USDA FoodData Central">USDA FoodData Central</option></select>
+<p id="nutrition-source-display" class="muted compact" hidden></p>
+<details id="packaged-tools">
+<summary>Import packaged food nutrition (optional)</summary>
+<h3>Nutrition label text</h3>
+<label>Paste or type label text<textarea id="ocr-text" placeholder="Serving size, Calories, protein, total carbohydrate, total fat and fiber"></textarea></label>
+<button type="button" id="extract" class="secondary action">Import label values</button>
+<p class="status" role="status" id="ocr-status"></p>
+<h3>Barcode lookup</h3>
+<div class="inline-form"><label>Barcode number<input id="barcode" inputmode="numeric" pattern="[0-9]{8,14}" placeholder="Digits below the barcode"></label><button class="secondary" id="lookup" type="button">Look up</button></div>
+<p class="status" id="barcode-status" role="status"></p>
+<p class="muted">Barcode lookup sends only the barcode to Open Food Facts. Check imported values against the package before saving.</p>
+</details>
+</div>
+<label>Portion description (optional)<input id="portion" maxlength="60" placeholder="e.g. 1 parfait, 1 cup, half a sandwich"></label>
+<label>Optional notes<input id="notes" maxlength="200" placeholder="Brand, ingredients, or other details"></label>
+<div class="summary" id="calculated" aria-live="polite">Enter the calories for what you ate.</div>
+</details><div id="save-actions" hidden><p class="status" id="log-status" role="status"></p>
+<button type="button" class="action" id="save-meal">Save to diary</button>
+<button class="secondary action" id="save-favorite" type="button">Save as reusable favorite</button>
+<button class="secondary action" id="add-ingredient" type="button">Add as recipe ingredient</button>
+<button class="plain action" type="button" id="clear-meal">Clear form</button>
+</div></form></section>
+<details class="panel" id="find-food-panel"><summary>Find food &amp; favorites</summary>
+<div id="food-categories" class="category-grid" aria-label="Browse food categories"></div>
+<div id="category-foods" class="dish-list" aria-label="Food and dish choices"></div>
+<p id="category-note" class="quick-food-note muted">Choose a category or search directly, then log by weight or serving.</p>
+<details id="favorite-section"><summary>My favorites <span id="favorite-count" class="muted"></span></summary><div id="favorite-list"></div></details>
+<div class="food-search-controls"><form id="food-search-form">
+<div class="search-row"><label for="food-query">Search built-in foods or USDA<input id="food-query" type="search" placeholder="e.g. apple, cooked chicken breast, rice" required maxlength="100" autocomplete="off"></label><button type="button" id="food-search-button">Search</button></div>
+</form>
+<p class="muted">Choose the correct preparation. Enter the measured weight in grams or ounces, or choose servings when available. Tap Log food to save directly.</p>
+<p class="status" role="status" id="food-search-status"></p><div class="search-results" id="food-search-results"></div>
+<p class="muted" style="font-size:12px">Source: <a class="source-link" href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>. Built-in foods use USDA reference estimates stored in the app; no internet is needed. Other search terms are sent to USDA. Your portion, weight and diary stay in your browser. Choose the preparation matching your food; brand, recipes and added ingredients can change nutrition.</p></div>
+</details>
+<section class="panel"><h2>Recent foods</h2><div id="recent"></div><button type="button" class="plain action" id="recent-more" hidden>View more</button></section>
+</div>
+<div id="recipes" class="view" hidden>
+<section class="panel"><h2>Recipe builder</h2><p class="muted">In Log food, enter each ingredient, then choose “Add as recipe ingredient” or “Use in recipe” from a search result.</p><label>Recipe name<input id="recipe-name" maxlength="140" placeholder="e.g. Banana bread"></label><div id="ingredients"></div><button class="secondary action" data-jump="log">+ Add an ingredient</button><label>Number of servings in entire recipe<input id="recipe-servings" type="number" step="any" min=".001" value="1"></label><div class="summary" id="recipe-total"></div><button id="save-recipe" class="action">Save recipe</button><p id="recipe-status" class="status" role="status"></p></section>
+<section class="panel"><h2>Saved recipes</h2><div id="saved-recipes"></div></section>
+</div>
+<div id="exercise" class="view" hidden>
+<section class="panel"><h2>Exercise journal</h2><form id="exercise-form">
+<fieldset class="activity-options"><legend class="muted">Select today's activities</legend>
+<label class="activity-option"><input type="checkbox" name="activity-type" value="Strength training">Strength training</label>
+<label class="activity-option"><input type="checkbox" name="activity-type" value="Cardio">Cardio</label>
+<label class="activity-option"><input type="checkbox" name="activity-type" value="Walking">Walking</label>
+<label class="activity-option"><input type="checkbox" name="activity-type" value="Stretching / Pilates">Stretching / Pilates</label>
+<label class="activity-option"><input type="checkbox" name="activity-type" value="Rest day">Rest day</label>
+</fieldset>
+<label>Total duration in minutes (optional)<input id="activity-minutes" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="e.g. 40"></label>
+<button class="action">Save activity</button><p class="status" id="activity-status" role="status"></p>
+</form></section>
+<section class="panel"><h2>7-day activity summary</h2><div id="activity-week"></div></section>
+<section class="panel"><h2>Activity history</h2><div id="activity-history"></div></section>
+</div>
+<div id="history" class="view" hidden><section class="panel"><h2>7-day review</h2><div id="weekly"></div></section><section class="panel"><h2>Diary history</h2><div id="history-list"></div></section><section class="panel"><h2>Measurement history</h2><div id="body-history"></div></section></div>
+<div id="settings" class="view" hidden><section class="panel"><h2>AI nutrition access</h2><p class="muted">Enter your Nourish access token, not your Gemini key. Stored separately on this browser, not in the encrypted diary or backups. Anyone with access to browser storage may retrieve it.</p><label>Access token<input id="ai-token" type="password" autocomplete="off"></label><button type="button" class="action" id="ai-save-token">Save access token</button><button type="button" class="secondary action" id="ai-remove-token">Remove access token</button><p id="ai-token-status" role="status" class="status"></p></section>
+<section class="panel" id="measurements-settings"><h2>Measurements</h2><p class="muted">Record measurements for the Diary date selected above. Your previous entries remain available under History → Measurement history.</p><form id="body"><div class="grid" id="bodyfields"></div><button class="secondary action">Save measurements</button></form><p class="status" id="body-status" role="status"></p></section>
+<section class="panel"><h2>Privacy &amp; security</h2>
+<p class="security-note"><strong>Your diary stays on this device.</strong> The app has no user accounts, advertising, analytics or shared nutrition database.</p>
+<ul class="privacy-list"><li>Food, exercise, measurements, recipes and favorites are stored in this browser's local storage.</li><li>AI calculation sends the food description to Cloudflare and Google Gemini; Google may retain or use free-tier submissions. USDA receives only food-search terms and the optional API key. Open Food Facts receives only barcode numbers.</li><li>This version does not request camera or photo access. Label text is processed in your browser; automatic image recognition is not implemented.</li><li>GitHub hosts the public app files and may log basic visit information such as an IP address. Your diary is not included in the public repository.</li><li>Anyone using your unlocked phone can open the app. Exported backups are readable JSON files, so store them privately.</li></ul>
+<p class="muted">The security policy blocks unapproved network destinations and all third-party scripts. Because data is local, clearing browser data can erase it.</p></section>
+<section class="panel vault-controls"><h2>Encrypted app lock</h2><p id="vault-description">Protect the locally stored diary with a passphrase. The passphrase is never stored, sent or recoverable.</p><form id="enable-vault-form"><label>New passphrase<input id="vault-passphrase" type="password" minlength="10" required autocomplete="new-password"></label><label>Confirm passphrase<input id="vault-confirm" type="password" minlength="10" required autocomplete="new-password"></label><button class="action">Enable encrypted app lock</button></form><div id="vault-active-controls" hidden><p class="security-note"><strong>App lock is enabled.</strong> Stored diary data is encrypted with your passphrase.</p><button type="button" class="secondary action" id="lock-now">Lock now</button><button type="button" class="danger action" id="disable-vault">Turn off encrypted app lock</button></div><p id="vault-status" class="status" role="status"></p></section>
+<section class="panel" id="usda-settings"><h2>Food database access</h2><p class="muted">Food search uses a free USDA demonstration key by default. If you reach its request limit, <a class="source-link" href="https://fdc.nal.usda.gov/api-guide/" target="_blank" rel="noopener noreferrer">request your own free FoodData Central API key</a>.</p><form id="usda-key-form">
+<label>Personal API key (optional)<input id="usda-key" type="password" placeholder="Leave blank to use the demo key" autocomplete="off" autocapitalize="none" spellcheck="false"></label><button class="secondary action">Save key for this browser session</button></form>
+<p class="muted">A personal key is kept in this browser's session storage, not included in your diary backup or public source code. It is sent with searches to USDA. Never commit or share your key. You can remove it by clearing this field and saving.</p><p id="usda-key-status" class="status" role="status"></p></section>
+<section class="panel"><h2>Data &amp; backup</h2><p>Your data is stored in this browser and does not sync automatically. Back up before clearing website data, changing phones or removing the Home Screen app.</p><button class="secondary action" id="export">Export unencrypted backup</button><label>Restore a previous backup<input type="file" id="restore" accept="application/json,.json"></label><button class="danger action" type="button" id="erase-data">Erase all app data from this device</button><p class="status" id="backup-status" role="status"></p></section>
+</div>
+<footer>Nourish · Version 2.19.2 · Offline Food Database</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const keys=['calories','protein','carbs','fat','fiber'];
+const labels={calories:'Calories (kcal)',protein:'Protein (g)',carbs:'Carbohydrates (g)',fat:'Fat (g)',fiber:'Fiber (g)',weight:'Weight (lb)',waist:'Waist (in)',abdomen:'Abdomen (in)',hips:'Hips (in)',exercise:'Activity (min)'};
+const bk=['weight','waist','abdomen','hips'], storageKey='leanStrong2';
+const vaultStorageKey='leanStrongVault1',vaultIterations=310000;
+const activityTypes=['Strength training','Cardio','Walking','Stretching / Pilates','Rest day'];
+const blank=()=>({targets:{},days:{},recipes:[],favorites:[]});
+const dateStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const validNum=x=>x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))&&Number(x)>=0;
+const num=x=>validNum(x)?Number(x):null;
+const rounded=x=>Math.round(x*10)/10;
+const fmt=x=>x===null||x===undefined?'—':rounded(Number(x)).toLocaleString(undefined,{maximumFractionDigits:1});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function normalizeActivity(activity,legacyMinutes){
+ if(activity&&typeof activity==='object'){
+  let types=Array.isArray(activity.types)?activityTypes.filter(t=>activity.types.includes(t)):[];
+  if(types.length>1)types=types.filter(t=>t!=='Rest day');
+  let minutes=num(activity.minutes);if(minutes!==null&&(minutes<=0||minutes>1440))minutes=null;
+  if(types.includes('Rest day'))minutes=null;
+  return {types,minutes};
+ }
+ const minutes=num(legacyMinutes);
+ return {types:[],minutes:minutes!==null&&minutes>0&&minutes<=1440?minutes:null};
+}
+function activeDay(a){return a.types.some(t=>t!=='Rest day')||(!a.types.includes('Rest day')&&a.minutes!==null&&a.minutes>0)}
+function hasActivity(a){return a.types.length>0||a.minutes!==null}
+function activitySummary(entries){
+ const days=entries.map(a=>normalizeActivity(a));
+ return {active:days.filter(activeDay).length,rest:days.filter(a=>a.types.includes('Rest day')).length,minutes:days.reduce((total,a)=>total+(a.minutes||0),0),byType:Object.fromEntries(activityTypes.filter(t=>t!=='Rest day').map(t=>[t,days.filter(a=>a.types.includes(t)).length]))};
+}
+// Approximate edible weights corresponding to the built-in common servings (USDA SR Legacy).
+const fruitServingGrams={'Apple, raw':182,'Banana':118,'Blueberries':148,'Strawberries':152,'Orange':131,'Mango':165,'Grapes':151,'Dates':24,'Watermelon':152,'Avocado':75};
+function servingWeight(r){return r.unit==='serving'&&r.source==='Built-in common food'&&r.base===1&&Object.hasOwn(fruitServingGrams,r.name)?fruitServingGrams[r.name]:null}
+function normalizeWeight(w){
+ if(!w||!['g','oz'].includes(w.unit)||!['g','oz'].includes(w.amountunit)||!validPortion(Number(w.base),Number(w.amount),w.unit,w.amountunit)||!validNum(w.values?.calories))return null;
+ return {base:Number(w.base),unit:w.unit,amount:Number(w.amount),amountunit:w.amountunit,description:String(w.description||'').slice(0,60),values:Object.fromEntries(keys.map(k=>[k,num(w.values[k])]))};
+}
+function normalizeReference(r){
+ if(!r||typeof r.name!=='string'||!r.name.trim()||!validNum(r.calories)||!['g','oz','serving'].includes(r.unit)||!validNum(r.base)||Number(r.base)<=0)return null;
+ return {name:r.name.trim().slice(0,140),source:String(r.source||'Manual entry').slice(0,80),notes:String(r.notes||'').slice(0,200),base:Number(r.base),unit:r.unit,...Object.fromEntries(keys.map(k=>[k,num(r[k])]))};
+}
+function referenceKey(r){return JSON.stringify([r.name,r.source,r.notes,r.base,r.unit,...keys.map(k=>r[k])])}
+function sanitize(v){
+ if(!v||!v.days||!v.targets||typeof v.days!=='object')throw Error('Invalid diary file');
+ const clean=blank();
+ clean.waterGoal=Number.isFinite(v.waterGoal)&&v.waterGoal>=1&&v.waterGoal<=300?v.waterGoal:64;
+ keys.forEach(k=>{if(validNum(v.targets[k]))clean.targets[k]=Number(v.targets[k])});
+ for(const [d,z] of Object.entries(v.days)){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!z||!Array.isArray(z.meals))continue;
+  const meals=z.meals.filter(m=>m&&typeof m.name==='string'&&validNum(m.calories)).map(m=>({name:m.name.slice(0,140),...(Number.isFinite(m.loggedAt)?{loggedAt:m.loggedAt}:{}),source:String(m.source||'Manual entry').slice(0,80),notes:String(m.notes||'').slice(0,200),portion:String(m.portion||'').slice(0,60),...(normalizeWeight(m.weight)?{weight:normalizeWeight(m.weight)}:{}),...Object.fromEntries(keys.map(k=>[k,num(m[k])]))}));
+  clean.days[d]={meals,body:Object.fromEntries(bk.filter(k=>validNum(z.body?.[k])).map(k=>[k,Number(z.body[k])])),activity:normalizeActivity(z.activity,z.body?.exercise),water:Array.isArray(z.water)?z.water.filter(x=>Number.isFinite(x)&&x>0&&x<=300):[]};
+ }
+ if(Array.isArray(v.recipes))clean.recipes=v.recipes.filter(r=>r&&typeof r.name==='string'&&validNum(r.calories)).map(r=>({name:r.name.slice(0,140),...Object.fromEntries(keys.map(k=>[k,num(r[k])]))}));
+ if(Array.isArray(v.favorites))clean.favorites=v.favorites.map(normalizeReference).filter(Boolean).filter((r,i,a)=>a.findIndex(x=>referenceKey(x)===referenceKey(r))===i);
+ return clean;
+}
+let data=blank(), ingredients=[], editIndex=null, diaryNotice='',manualCustom=false,matchedFood='';
+const usdaKeyStorage='leanStrongUsdaSessionKey';
+let usdaKey='';
+try{usdaKey=sessionStorage.getItem(usdaKeyStorage)||''}catch{}
+const foodCache=new Map();
+let shownFoods=[],categoryIndex=null,diarySaving=false;
+let vaultRecord=null,vaultKey=null,vaultSalt=null,vaultWriteChain=Promise.resolve();
+try{vaultRecord=JSON.parse(localStorage.getItem(vaultStorageKey)||'null')}catch{}
+try{if(!vaultRecord){const current=localStorage.getItem(storageKey),old=localStorage.getItem('leanStrong1');if(current)data=sanitize(JSON.parse(current));else if(old){data=sanitize(JSON.parse(old));data.targets={};}}}catch(e){console.warn('Could not load previous data',e)}
+function bytesToB64(bytes){let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)}
+function b64ToBytes(value){const s=atob(value),bytes=new Uint8Array(s.length);for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i);return bytes}
+async function deriveVaultKey(passphrase,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:vaultIterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function writeVaultSnapshot(snapshot){if(!vaultKey||!vaultSalt)throw Error('Vault is locked');const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},vaultKey,new TextEncoder().encode(snapshot));vaultRecord={version:1,iterations:vaultIterations,salt:bytesToB64(vaultSalt),iv:bytesToB64(iv),cipher:bytesToB64(new Uint8Array(cipher))};localStorage.setItem(vaultStorageKey,JSON.stringify(vaultRecord))}
+async function createVault(passphrase){vaultSalt=crypto.getRandomValues(new Uint8Array(16));vaultKey=await deriveVaultKey(passphrase,vaultSalt);await writeVaultSnapshot(JSON.stringify(data));localStorage.removeItem(storageKey);localStorage.removeItem('leanStrong1')}
+async function unlockVault(passphrase){if(!vaultRecord||vaultRecord.version!==1)throw Error('Invalid vault');const salt=b64ToBytes(vaultRecord.salt),iv=b64ToBytes(vaultRecord.iv),cipher=b64ToBytes(vaultRecord.cipher);const key=await deriveVaultKey(passphrase,salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher);const restored=sanitize(JSON.parse(new TextDecoder().decode(plain)));vaultKey=key;vaultSalt=salt;data=restored}
+function save(quiet=false){try{const snapshot=JSON.stringify(data);if(vaultRecord||vaultKey){if(!vaultKey)return false;vaultWriteChain=vaultWriteChain.then(()=>writeVaultSnapshot(snapshot)).then(()=>true).catch(()=>{if(!quiet)alert('Encrypted storage failed. Keep the app open and export a backup.');return false});return true}localStorage.setItem(storageKey,snapshot);return true}catch(e){if(!quiet)alert('Browser storage is unavailable or full. Export a backup before closing.');return false}}
+function status(id,message,error=false){$(id).textContent=message;$(id).classList.toggle('error',error)}
+function field(prefix,k){return '<label>'+labels[k]+'<input type="number" id="'+prefix+k+'" min="0" step="any" inputmode="decimal" '+(prefix==='m'&&k==='calories'?'required':'')+'></label>'}
+$('fields').innerHTML=keys.map(k=>field('m',k)).join('');
+$('bodyfields').innerHTML=bk.map(k=>field('b',k)).join('');
+$('targetfields').innerHTML=keys.slice(1).map(k=>field('t',k)).join('');
+$('day').value=dateStr(new Date());
+$('tcalories').oninput=()=>{const value=$('tcalories').value;if(validNum(value))data.targets.calories=Number(value);else delete data.targets.calories;render();status('target-status',value?'Preview updated above. Select Save daily goals to keep it on this device.':'')};
+function current(){return data.days[$('day').value]||{meals:[],body:{},activity:normalizeActivity(null)}}
+function ensure(){const d=$('day').value;if(!d)throw Error('Choose a diary date');return data.days[d]??={meals:[],body:{},activity:normalizeActivity(null)}}
+function sum(meals,k){let m=meals.filter(x=>validNum(x[k]));return m.length?m.reduce((a,x)=>a+Number(x[k]),0):null}
+function show(view){document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==view);document.querySelectorAll('[data-view]').forEach(el=>{el.classList.toggle('active',el.dataset.view===view);el.setAttribute('aria-current',el.dataset.view===view?'page':'false')});window.scrollTo({top:0,behavior:'auto'});render()}
+document.querySelectorAll('[data-view],[data-jump]').forEach(e=>e.onclick=()=>show(e.dataset.view||e.dataset.jump));
+function grams(n,u){return n*(u==='oz'?28.349523125:1)}
+function validPortion(base,amount,u,au){return Number.isFinite(base)&&base>0&&Number.isFinite(amount)&&amount>0&&(['g','oz'].includes(u)&&['g','oz'].includes(au)||u==='serving'&&au==='serving')}
+function calculate(){
+ const u=$('unit').value,base=u==='serving'?1:Number($('base').value),amount=u==='serving'?1:Number($('amount').value),au=$('amountunit').value;
+ if(!validPortion(base,amount,u,au)||!validNum($('mcalories').value))return null;
+ const ratio=u==='serving'?amount/base:grams(amount,au)/grams(base,u);
+ return Object.fromEntries(keys.map(k=>{const n=num($('m'+k).value);return [k,n===null?null:rounded(n*ratio)]}));
+}
+function setUnits(){
+ const u=$('unit').value,is=u==='serving',prev=$('amountunit').value;
+ $('weight-controls').hidden=is;
+ syncWeightInputs();
+ $('mode-total').setAttribute('aria-pressed',String(is));$('mode-weight').setAttribute('aria-pressed',String(!is));
+ $('amountunit').innerHTML=is?'<option value="serving">serving</option>':'<option value="g">grams (g)</option><option value="oz">ounces (oz)</option>';
+ if(!is)$('amountunit').value=['g','oz'].includes(prev)?prev:u;
+ $('base-label').textContent='Weight that the nutrition values describe ('+u+')';
+ $('nutrition-heading').textContent=is?'Nutrition for what you ate':'Nutrition for the known weight';
+}
+function syncWeightInputs(){
+ const weighted=$('unit').value!=='serving';
+ $('custom-weight-details').hidden=!weighted||!manualCustom;
+ $('nutrition-inputs').hidden=weighted&&!manualCustom;
+ $('weight-custom').setAttribute('aria-expanded',String(weighted&&manualCustom));
+ $('weight-custom').textContent=manualCustom?'Hide label or custom nutrition':'Enter label or custom nutrition';
+}
+function showMatch(message){$('weight-match').textContent=message}
+function clearWeightOptions(){$('weight-options').replaceChildren();$('weight-options').hidden=true}
+function renderWeightOptions(foods){const box=$('weight-options');box.replaceChildren();box.hidden=false;foods.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='dish-choice';b.textContent=f.name;b.onclick=()=>{applyWeightedReference(usdaReference(f),$('amount').value,$('amountunit').value);status('log-status','');};box.append(b)})}
+function applyWeightedReference(ref,amount,amountunit,rename=true){
+ const known=servingWeight(ref);
+ if(ref.unit==='serving'&&!known)return false;
+ clearWeightOptions();
+ if(rename)$('name').value=ref.name;
+ matchedFood=$('name').value.trim();
+ manualCustom=false;
+ $('source').value=Array.from($('source').options).some(x=>x.value===ref.source)?ref.source:'Manual entry';
+ $('notes').value=ref.notes||'';
+ keys.forEach(k=>$('m'+k).value=ref[k]??'');
+ setWeightReference(ref.unit==='serving'?known:ref.base,ref.unit==='serving'?'g':ref.unit,amount,amountunit);
+ showMatch('Nutrition found: '+ref.name+' · '+ref.source+'.');
+ return true;
+}
+function matchLocalFood(){
+ if($('unit').value==='serving'||manualCustom)return false;
+ const name=$('name').value.trim(),q=name.toLowerCase();
+ if(matchedFood===name&&validNum($('mcalories').value))return true;
+ const amount=$('amount').value,amountunit=$('amountunit').value;
+ clearWeightOptions();
+ const built=builtInMatches(name);
+ if(built.length===1&&applyWeightedReference(usdaReference(built[0]),amount,amountunit,false))return true;
+ if(built.length>1){matchedFood='';$('source').value='Manual entry';$('notes').value='';keys.forEach(k=>$('m'+k).value='');setWeightReference(100,'g',amount,amountunit);showMatch('Choose the specific food you weighed.');renderWeightOptions(built);return false;}
+ const favorites=data.favorites.filter(f=>f.name.toLowerCase()===q&&(f.unit!=='serving'||servingWeight(f)));
+ if(favorites.length===1&&applyWeightedReference(favorites[0],amount,amountunit,false))return true;
+ matchedFood='';$('source').value='Manual entry';$('notes').value='';keys.forEach(k=>$('m'+k).value='');setWeightReference(100,'g',amount,amountunit);
+ showMatch(name?'Find nutrition for this food to calculate your portion.':'Identify the food to calculate nutrition.');updateCalculation();return false;
+}
+function setWeightReference(base,unit='g',amount='',amountunit=unit){
+ $('unit').value=unit;setUnits();$('base').value=base;$('amount').value=amount;$('amountunit').value=amountunit;updateCalculation();
+}
+function setDirectPortion(){setWeightReference(1,'serving',1,'serving')}
+function referenceValues(){return Object.fromEntries(keys.map(k=>[k,num($('m'+k).value)]))}
+function weightDescription(amount,unit,description=''){return (amount+' '+unit+(description?' · '+description:'')).slice(0,60)}
+
+function displayNutrition(n){return '<strong>'+fmt(n.calories)+' kcal</strong><div class="muted">Protein '+fmt(n.protein)+' g · Carbs '+fmt(n.carbs)+' g · Fat '+fmt(n.fat)+' g · Fiber '+fmt(n.fiber)+' g</div>'}
+function updateCalculation(){const n=calculate();if($("simple-total")){$("simple-total").innerHTML=n?displayNutrition(n):"";if(n)$("save-actions").hidden=false;}const weighted=$('unit').value!=='serving',source=$('source').value;const display=$('nutrition-source-display');display.textContent=source&&source!=='Manual entry'?'Nutrition source: '+source:'';display.hidden=!display.textContent;$('calculated').innerHTML=n&&Number.isFinite(n.calories)?(weighted?'<div class="eyebrow">Nutrition for your weighed portion</div>':'')+displayNutrition(n):weighted?(validNum($('mcalories').value)?(Number($('base').value)>0?'Enter the weight you ate.':'Enter the known weight under label or custom nutrition.'):'Find nutrition for the food to calculate your portion.'):'Enter the calories for what you ate.'}
+$('meal').addEventListener('input',updateCalculation);
+$('mode-weight').onclick=()=>{if($('unit').value!=='serving')return;manualCustom=false;matchedFood='';keys.forEach(k=>$('m'+k).value='');setWeightReference(100,'g','','g');matchLocalFood();status('log-status','');$('amount').focus()};
+$('name').addEventListener('input',()=>{if($('unit').value!=='serving'&&!manualCustom)matchLocalFood()});
+$('weight-custom').onclick=()=>{manualCustom=!manualCustom;syncWeightInputs();if(manualCustom){clearWeightOptions();showMatch('Enter or review nutrition for the known weight.');}else if(validNum($('mcalories').value)){matchedFood=$('name').value.trim();showMatch(Number($('base').value)>0?'Nutrition is ready. Enter the weight you ate.':'Open label or custom nutrition and enter the known weight.')}else{matchLocalFood()}updateCalculation()};
+$('mode-total').onclick=()=>{if($('unit').value==='serving')return;const n=calculate(),description=$('portion').value.trim();if(n&&Number.isFinite(n.calories)){ $('portion').value=weightDescription($('amount').value,$('amountunit').value,description);keys.forEach(k=>$('m'+k).value=n[k]??'')}else{keys.forEach(k=>$('m'+k).value='')}manualCustom=false;matchedFood='';setDirectPortion();status('log-status',n?'Calculated nutrition copied for direct entry.':'Enter nutrition for the portion you ate.')};
+$('unit').onchange=()=>{const u=$('unit').value;if(u==='serving'){setDirectPortion();return}const currentWeight=$('amount').value,actualUnit=$('amountunit').value;setWeightReference('',u,currentWeight,actualUnit);status('log-status','Enter the reference weight in the selected unit. The actual weight is unchanged.')};
+$('amountunit').onchange=updateCalculation;
+$('weight-find').onclick=()=>{const name=$('name').value.trim();if(!manualCustom&&matchLocalFood()){status('log-status','Nutrition found. Review the calculated portion.');return}if(!manualCustom&&!$('weight-options').hidden){$('weight-options').querySelector('button')?.focus();return}if(name)$('food-query').value=name;$('find-food-panel').scrollIntoView({behavior:'smooth',block:'start'});if(name&&!$('food-search-button').disabled)searchFood();else $('food-query').focus()};
+
+function clearForm(){ $("entry-details").open=false;$("save-actions").hidden=true;$("simple-results").hidden=true;$("ai-breakdown").open=false;clearWeightOptions();manualCustom=false;matchedFood='';$('packaged-tools').open=false;showMatch('Identify the food to calculate nutrition.');$('meal').reset();$('ocr-text').value='';$('barcode').value='';editIndex=null;$('save-meal').textContent='Save to diary';setUnits();updateCalculation();status('log-status','');status('ocr-status','');status('barcode-status','')}
+$('clear-meal').onclick=clearForm;
+function readMeal(){const n=calculate();if(!$('name').value.trim()||!n||keys.some(k=>$('m'+k).value!==''&&!validNum($('m'+k).value))||keys.some(k=>n[k]!==null&&!Number.isFinite(n[k])))return null;const description=$('portion').value.trim(),weighted=$('unit').value!=='serving',weight=weighted?normalizeWeight({base:$('unit').value==='serving'?1:$('base').value,unit:$('unit').value,amount:$('amount').value,amountunit:$('amountunit').value,description,values:referenceValues()}):null;return {name:$('name').value.trim(),source:$('source').value,notes:$('notes').value.trim(),portion:weight?weightDescription(weight.amount,weight.amountunit,description):description||'1 serving',...(weight?{weight}:{}),...n}}
+async function commitFood(m,index=null,manual=false){
+ if(diarySaving)return;
+ if(!$('day').value){diaryNotice='Choose a diary date before logging food.';render();return}
+ diarySaving=true;
+ const date=$('day').value,d=ensure(),wasEdit=index!==null&&!!d.meals[index];
+ m={...m,loggedAt:Date.now()};if(wasEdit)d.meals[index]=m;else d.meals.push(m);
+ const queued=save(true),pending=queued&&vaultKey?vaultWriteChain:null;
+ const persisted=pending?await pending:queued;
+ const dateLabel=new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+ diaryNotice=(persisted?(wasEdit?'Updated ':'Saved '):'Added for this session only: ')+m.name+' · '+fmt(m.calories)+' kcal · '+dateLabel+'.'+(persisted?'':' Browser storage was unavailable. Export a backup before closing.');
+ if(manual)clearForm();
+ diarySaving=false;
+ show('today');
+
+}
+function logManual(){const m=readMeal();if(!m){const weighted=$('unit').value!=='serving';const msg=!$('name').value.trim()?'Enter the food name.':weighted&&Number($('amount').value)<=0?'Enter the measured weight.':weighted&&!$('weight-options').hidden?'Choose the specific food from the options above.':weighted&&!validNum($('mcalories').value)?'Find a matching food or supply a known nutrition reference before saving.':'Check the nutrition and weight fields before saving.';status('log-status',msg,true);return}commitFood(m,editIndex,true)}
+$('save-meal').onclick=logManual;
+$('meal').onsubmit=e=>{e.preventDefault();logManual()};
+$('add-ingredient').onclick=()=>{const m=readMeal();if(!m){status('log-status','Enter the ingredient and its nutrition first.',true);return}ingredients.push(m);clearForm();show('recipes')};
+function fillMeal(m,index=null){
+ clearForm();$('name').value=m.name;$('source').value=m.source&&Array.from($('source').options).some(x=>x.value===m.source)?m.source:'Manual entry';$('notes').value=m.notes||'';const w=normalizeWeight(m.weight);$('portion').value=w?w.description:m.portion||'';if(w){matchedFood=m.name;manualCustom=false;setWeightReference(w.base,w.unit,w.amount,w.amountunit);keys.forEach(k=>$('m'+k).value=w.values[k]??'');showMatch('Saved nutrition for '+m.name+'. Change the weight to recalculate.')}else{setDirectPortion();keys.forEach(k=>$('m'+k).value=m[k]??'')}$('entry-details').open=true;$('save-actions').hidden=false;editIndex=index;$('save-meal').textContent=index!==null?'Save changes':'Save to diary';updateCalculation();show('log')
+}
+function render(){
+ const d=current(),cal=sum(d.meals,'calories'),t=data.targets;
+ renderWater(d); $('food-summary').textContent=d.meals.length+(d.meals.length===1?' food entry · ':' food entries · ')+fmt(cal??0)+' kcal';
+ const notice=$('diary-confirmation');notice.textContent=diaryNotice;notice.hidden=!diaryNotice;
+ const diaryDate=$('day').value;$('diary-date-label').textContent=diaryDate?new Date(diaryDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Select a diary date';
+ const consumed=cal??0,hasTarget=validNum(t.calories),target=hasTarget?Number(t.calories):null,remaining=hasTarget?target-consumed:null;
+ const remainingLabel=hasTarget?(remaining>=0?fmt(remaining):fmt(Math.abs(remaining))):'—';
+ const remainingTitle=hasTarget?(remaining>=0?'Remaining':'Over target'):'Remaining';
+ const calorieCards='<div class="calorie-grid"><div class="calorie-stat"><span>Consumed</span><strong>'+fmt(consumed)+'</strong><small>kcal</small></div><div class="calorie-stat"><span>Daily target</span><strong>'+(hasTarget?fmt(target):'—')+'</strong><small>'+(hasTarget?'kcal':'Not set')+'</small></div><div class="calorie-stat"><span>'+remainingTitle+'</span><strong>'+remainingLabel+'</strong><small>'+(hasTarget?'kcal':'Set a target')+'</small></div></div>';
+ $('energy').innerHTML=calorieCards+'<p class="muted compact" style="margin-top:12px">'+(d.meals.length?d.meals.length+' food '+(d.meals.length===1?'entry':'entries'):'No food logged today')+(!hasTarget?' · Set your daily target below':'')+'</p>';
+ $('log-calorie-summary').innerHTML=calorieCards+'<p class="muted compact" style="margin-top:10px">Updates whenever food is saved to this date.</p><button type="button" class="plain action" id="open-daily-goals">'+(hasTarget?'Edit daily goals':'Set daily calorie target')+'</button>';
+ const targetButton=$('open-daily-goals');if(targetButton)targetButton.onclick=()=>{show('today');$('daily-goals-panel').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('tcalories').focus(),250)};
+ $('metrics').innerHTML=keys.slice(1).map(k=>'<div class="metric"><span>'+labels[k].replace(' (g)','')+'</span><strong>'+fmt(sum(d.meals,k))+' <small style="font-size:12px">g</small></strong>'+(validNum(t[k])?'<span>Reference '+fmt(t[k])+' g</span>':'')+'</div>').join('');
+ $('meals').innerHTML=d.meals.length?d.meals.map((m,i)=>'<div class="entry"><div class="fit"><b>'+esc(m.name)+'</b><div class="muted"><small>'+esc(m.portion||m.source)+' · '+esc(m.source)+'</small></div></div><div class="right"><b>'+fmt(m.calories)+' kcal</b><div><button class="plain tiny" data-edit="'+i+'">Edit</button> <button class="plain tiny" data-remove="'+i+'">Remove</button></div></div></div>').join(''):'<p class="empty">Your logged food will appear here.</p>';
+ $('meals').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>fillMeal(d.meals[Number(b.dataset.edit)],Number(b.dataset.edit)));
+ $('meals').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{if(confirm('Remove this food entry?')){ensure().meals.splice(Number(b.dataset.remove),1);save();render()}});
+ bk.forEach(k=>$('b'+k).value=d.body[k]??'');keys.forEach(k=>$('t'+k).value=t[k]??'');
+ const dates=Object.keys(data.days).sort().reverse(),all=dates.flatMap(x=>[...data.days[x].meals].reverse()).sort((a,b)=>(b.loggedAt||0)-(a.loggedAt||0)),seen=new Set(),recent=all.filter(m=>{const k=m.name.trim().toLowerCase().replace(/\s+/g," ");if(seen.has(k))return false;seen.add(k);return true}); const expanded=$("recent-more").dataset.expanded==="true",visible=expanded?recent:recent.slice(0,5); $("recent-more").hidden=recent.length<=5; $("recent-more").textContent=expanded?"View less":"View more";
+ $('recent').innerHTML=visible.length?visible.map((m,i)=>'<div class="entry"><div class="fit"><b>'+esc(m.name)+'</b><div class="muted">'+fmt(m.calories)+' kcal · '+esc(m.portion||'1 serving')+'</div></div><button class="secondary tiny" data-use="'+i+'">+ Reuse</button></div>').join(''):'<p class="empty">No previous entries yet.</p>';
+ $('recent').querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>commitFood({...visible[Number(b.dataset.use)]}));
+ const end=new Date($('day').value+'T12:00:00'),start=new Date(end);start.setDate(start.getDate()-6);const week=dates.filter(x=>x>=dateStr(start)&&x<=$('day').value),logged=week.filter(x=>data.days[x].meals.length);
+ $('weekly').innerHTML='<p>'+logged.length+' of 7 days have food entries.</p>'+keys.map(k=>{const v=logged.map(x=>sum(data.days[x].meals,k)).filter(x=>x!==null);return '<div class="progressrow"><span>Average '+labels[k].toLowerCase()+'</span><b>'+fmt(v.length?v.reduce((a,b)=>a+b,0)/v.length:null)+'</b></div>'}).join('')+'<div class="progressrow"><span>Days with activity logged</span><b>'+activitySummary(week.map(x=>data.days[x].activity)).active+'</b></div>';
+ $('history-list').innerHTML=dates.filter(x=>data.days[x].meals.length).map((x,i)=>'<div class="entry"><div><b>'+esc(x)+'</b><div class="muted">'+data.days[x].meals.length+' entries · '+fmt(sum(data.days[x].meals,'calories'))+' kcal</div></div><button class="secondary tiny" data-date="'+esc(x)+'">View</button></div>').join('')||'<p class="empty">No food history yet.</p>';
+ $('history-list').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{diaryNotice='';$('day').value=b.dataset.date;clearForm();show('today')});
+ $('body-history').innerHTML=dates.filter(x=>Object.keys(data.days[x].body).length).map(x=>'<div class="history-date">'+esc(x)+'</div>'+bk.filter(k=>data.days[x].body[k]!=null).map(k=>'<div class="progressrow"><span>'+labels[k]+'</span><b>'+fmt(data.days[x].body[k])+'</b></div>').join('')).join('')||'<p class="empty">No measurements recorded.</p>';renderRecipe();renderActivity(d,week,dates);renderFavorites();renderFoodResults(shownFoods);renderVaultControls();
+}
+function activityText(a){
+ return a.types.length?a.types.join(' · '):a.minutes!==null?'Activity (type not specified)':'';
+}
+function renderActivity(d,week,dates){
+ const a=normalizeActivity(d.activity,d.body?.exercise);
+ document.querySelectorAll('[name="activity-type"]').forEach(c=>c.checked=a.types.includes(c.value));
+ $('activity-minutes').value=a.minutes??'';
+ $('activity-minutes').disabled=a.types.includes('Rest day');
+ $('today-activity').innerHTML=hasActivity(a)?(a.types.length?a.types.map(t=>'<span class="chip">'+esc(t)+'</span>').join(''):'<span class="chip">Activity (type not specified)</span>')+(a.minutes!==null?'<div class="muted">'+fmt(a.minutes)+' min</div>':''):'<p class="empty">No activity logged for this date.</p>';
+ const w=activitySummary(week.map(x=>data.days[x].activity));
+ $('activity-week').innerHTML='<div class="grid"><div class="activity-stat"><strong>'+w.active+'</strong><span>Active days</span></div><div class="activity-stat"><strong>'+fmt(w.minutes)+'</strong><span>Minutes recorded</span></div></div>'+Object.entries(w.byType).map(([t,n])=>'<div class="progressrow"><span>'+esc(t)+'</span><b>'+n+' '+(n===1?'day':'days')+'</b></div>').join('')+'<div class="progressrow"><span>Rest days logged</span><b>'+w.rest+'</b></div>';
+ $('activity-history').innerHTML=dates.filter(x=>hasActivity(normalizeActivity(data.days[x].activity))).map(x=>{const a=normalizeActivity(data.days[x].activity);return '<div class="entry"><div class="fit"><b>'+esc(x)+'</b><div class="muted">'+esc(activityText(a))+(a.minutes!==null?' · '+fmt(a.minutes)+' min':'')+'</div></div><button class="secondary tiny" data-activity-date="'+esc(x)+'">Edit</button></div>'}).join('')||'<p class="empty">Your activity history will appear here.</p>';
+ $('activity-history').querySelectorAll('[data-activity-date]').forEach(b=>b.onclick=()=>{diaryNotice='';$('day').value=b.dataset.activityDate;clearForm();status('activity-status','');show('exercise')});
+}
+const activityOptions=()=>Array.from(document.querySelectorAll('[name="activity-type"]'));
+activityOptions().forEach(box=>box.addEventListener('change',()=>{
+ if(box.checked){
+  if(box.value==='Rest day'){activityOptions().filter(c=>c!==box).forEach(c=>c.checked=false);$('activity-minutes').value=''}
+  else activityOptions().find(c=>c.value==='Rest day').checked=false;
+ }
+ $('activity-minutes').disabled=activityOptions().some(c=>c.value==='Rest day'&&c.checked);
+ status('activity-status','');
+}));
+$('exercise-form').onsubmit=e=>{
+ e.preventDefault();
+ if(!$('day').value){status('activity-status','Choose a diary date first.',true);return}
+ const types=activityOptions().filter(c=>c.checked).map(c=>c.value);
+ const minutes=$('activity-minutes').value;
+ const a=normalizeActivity({types,minutes});
+ if(minutes!==''&&!types.includes('Rest day')&&a.minutes===null){status('activity-status','Enter a valid number of minutes.',true);return}
+ ensure().activity=a;
+ const saved=save();render();status('activity-status',saved?'Activity saved.':'Could not save locally. Export a backup.',!saved);
+};
+$('day').onchange=()=>{diaryNotice='';clearForm();status('activity-status','');render()};
+$('body').onsubmit=e=>{e.preventDefault();ensure().body=Object.fromEntries(bk.filter(k=>validNum($('b'+k).value)).map(k=>[k,Number($('b'+k).value)]));save();render();status('body-status','Measurements saved.')};
+async function saveTargets(){data.targets=Object.fromEntries(keys.filter(k=>validNum($('t'+k).value)).map(k=>[k,Number($('t'+k).value)]));const queued=save(true),persisted=queued&&vaultKey?await vaultWriteChain:queued;render();status('target-status',persisted?'Daily nutrition goals saved. The green summary above has been updated.':'The green summary is updated for this test session, but this preview could not store the goal permanently.');requestAnimationFrame(()=>document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'}))}
+$('save-targets').onclick=saveTargets;
+$('targets').onsubmit=e=>{e.preventDefault();saveTargets()};
+function recipeNutrition(){const s=Number($('recipe-servings').value);if(!ingredients.length||!Number.isFinite(s)||s<=0)return null;return Object.fromEntries(keys.map(k=>{const n=sum(ingredients,k);return [k,n===null?null:rounded(n/s)]}))}
+function renderRecipe(){
+ $('ingredients').innerHTML=ingredients.length?ingredients.map((m,i)=>'<div class="entry"><div class="fit"><b>'+esc(m.name)+'</b><div class="muted">'+esc(m.portion)+' · '+fmt(m.calories)+' kcal</div></div><button class="plain tiny" data-ri="'+i+'">Remove</button></div>').join(''):'<div class="empty">No ingredients added.</div>';
+ $('ingredients').querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{ingredients.splice(Number(b.dataset.ri),1);renderRecipe()});
+ const n=recipeNutrition();$('recipe-total').innerHTML=n?'<div class="eyebrow">Per serving</div>'+displayNutrition(n)+'<p class="muted compact">Whole recipe: '+fmt(sum(ingredients,'calories'))+' kcal</p>':'Add ingredients and servings to calculate nutrition.';
+ $('saved-recipes').innerHTML=data.recipes.length?data.recipes.map((r,i)=>'<div class="entry"><div class="fit"><b>'+esc(r.name)+'</b><div class="muted">'+fmt(r.calories)+' kcal per serving</div></div><div><button class="secondary tiny" data-ruse="'+i+'">Log</button> <button class="plain tiny" data-rdel="'+i+'">Remove</button></div></div>').join(''):'<p class="empty">Save a recipe to reuse it.</p>';
+ $('saved-recipes').querySelectorAll('[data-ruse]').forEach(b=>b.onclick=()=>fillMeal({...data.recipes[Number(b.dataset.ruse)],source:'Saved recipe'}));
+ $('saved-recipes').querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{if(confirm('Remove saved recipe?')){data.recipes.splice(Number(b.dataset.rdel),1);save();renderRecipe()}})
+}
+$('recipe-servings').oninput=renderRecipe;$('save-recipe').onclick=()=>{const n=recipeNutrition(),name=$('recipe-name').value.trim();if(!n||!name){status('recipe-status','Enter a recipe name, ingredients and number of servings.',true);return}data.recipes.push({name,...n});save();ingredients=[];$('recipe-name').value='';$('recipe-servings').value=1;renderRecipe();status('recipe-status','Recipe saved.')};
+function parseLabel(text){
+ const result={};
+ const serving=text.match(/serving\s*size[^\n]*?\(\s*(\d+(?:\.\d+)?)\s*g\s*\)/i)||text.match(/serving\s*size\s*[: ]\s*(\d+(?:\.\d+)?)\s*g\b/i);
+ if(serving)result.grams=Number(serving[1]);
+ const pats={calories:/^\s*calories\s*[: ]\s*(\d+(?:\.\d+)?)(?:\s*kcal)?\s*$/im,protein:/^\s*protein\s*[: ]?\s*(\d+(?:\.\d+)?)\s*g\b/im,carbs:/^\s*total\s+carbohydrate(?:s)?\s*[: ]?\s*(\d+(?:\.\d+)?)\s*g\b/im,fat:/^\s*total\s+fat\s*[: ]?\s*(\d+(?:\.\d+)?)\s*g\b/im,fiber:/^\s*dietary\s+fiber\s*[: ]?\s*(\d+(?:\.\d+)?)\s*g\b/im};
+ for(const [k,p] of Object.entries(pats)){const m=text.match(p);if(m)result[k]=Number(m[1])}
+ return result;
+}
+$('extract').onclick=()=>{const result=parseLabel($('ocr-text').value);if(!Object.keys(result).length){status('ocr-status','No unambiguous values found. Enter values manually.',true);return}keys.forEach(k=>{$('m'+k).value=result[k]??''});$('source').value='Nutrition label';$('portion').value='';if(result.grams>0){const actual=$('unit').value!=='serving'?$('amount').value:'',au=$('unit').value!=='serving'?$('amountunit').value:'g';manualCustom=true;matchedFood=$('name').value.trim();setWeightReference(result.grams,'g',actual,au);showMatch('Nutrition copied from label text.')}else setDirectPortion();updateCalculation();status('ocr-status',result.grams>0?'Reference values copied from one label serving. Verify them and enter your measured weight.':'Values copied for one serving. Verify them; if the serving weight is known, select weight-based calculation.')};
+$('lookup').onclick=async()=>{const code=$('barcode').value.trim();if(!/^\d{8,14}$/.test(code)){status('barcode-status','Enter the 8–14 digits below the barcode.',true);return}const btn=$('lookup');btn.disabled=true;status('barcode-status','Looking up product…');try{const response=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,serving_size,nutriments',{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error();const result=await response.json(),p=result.product,n=p?.nutriments,perServing=validNum(n?.['energy-kcal_serving']);if(result.status!==1||!n||(!perServing&&!validNum(n['energy-kcal_100g'])))throw Error();const per100=validNum(n['energy-kcal_100g']),suffix=per100?'_100g':'_serving';$('name').value=p.product_name||'Packaged food';$('source').value='Barcode lookup';$('portion').value='';const map={calories:'energy-kcal',protein:'proteins',carbs:'carbohydrates',fat:'fat',fiber:'fiber'};keys.forEach(k=>$('m'+k).value=num(n[map[k]+suffix])??'');const match=String(p.serving_size||'').match(/(?:^|\(\s*)(\d+(?:\.\d+)?)\s*g\b/i);const actual=$('unit').value!=='serving'?$('amount').value:'',au=$('unit').value!=='serving'?$('amountunit').value:'g';manualCustom=true;matchedFood=$('name').value.trim();if(per100){setWeightReference(100,'g',actual,au);showMatch('Nutrition retrieved from barcode.');status('barcode-status','Product found. Reference values are per 100 g. Verify the label and enter your measured weight.')}else if(match&&Number(match[1])>0){setWeightReference(Number(match[1]),'g',actual,au);showMatch('Nutrition retrieved from barcode.');status('barcode-status','Product found. Reference values are for the listed serving weight. Enter the weight you ate.')}else{setDirectPortion();$('portion').value=p.serving_size||'1 serving';status('barcode-status','Product found. Values are for one serving; enter a known reference weight if you weighed a different portion.')}updateCalculation() }catch(e){status('barcode-status','Product not found, incomplete nutrition, or service unavailable. Use the package label instead.',true)}finally{btn.disabled=false}};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='lean-strong-backup-'+dateStr(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('restore').onchange=async()=>{try{const file=$('restore').files[0];if(!file)return;const restored=sanitize(JSON.parse(await file.text()));if(confirm('Replace current diary, recipes, favorites and settings with this backup?')){data=restored;diaryNotice='';save();render();status('backup-status','Backup restored.')}}catch(e){status('backup-status','Invalid or unreadable backup file.',true)}finally{$('restore').value=''}};
+$('erase-data').onclick=()=>{
+ if(!confirm('Permanently erase all Nourish diary data, favorites, recipes, exercise and settings from this device?'))return;
+ if(!confirm('This cannot be undone unless you exported a backup. Erase everything now?'))return;
+ try{localStorage.removeItem(storageKey);localStorage.removeItem('leanStrong1');localStorage.removeItem(vaultStorageKey);sessionStorage.removeItem(usdaKeyStorage);localStorage.removeItem('nourishAccessTokenV1');aiToken=''}catch{}
+ vaultRecord=null;vaultKey=null;vaultSalt=null;data=blank();ingredients=[];diaryNotice='';shownFoods=[];foodCache.clear();usdaKey='';diaryNotice='';$('usda-key').value='';setLockedUI(false);clearForm();render();status('backup-status','All app data was erased from this device.');show('settings');
+};
+function renderVaultControls(){const active=!!vaultRecord;$('enable-vault-form').hidden=active;$('vault-active-controls').hidden=!active;$('vault-description').textContent=active?'Your diary is encrypted on this device. Lock the app whenever you want to remove the decrypted data from memory.':'Protect the locally stored diary with a passphrase. The passphrase is never stored, sent or recoverable.'}
+function setLockedUI(locked){$('lock-screen').hidden=!locked;document.querySelector('main').inert=locked;if(locked){$('unlock-passphrase').value='';status('unlock-status','');setTimeout(()=>$('unlock-passphrase').focus(),0)}}
+$('enable-vault-form').onsubmit=async e=>{e.preventDefault();const pass=$('vault-passphrase').value,confirmPass=$('vault-confirm').value;if(pass.length<10){status('vault-status','Use at least 10 characters.',true);return}if(pass!==confirmPass){status('vault-status','The passphrases do not match.',true);return}const button=e.submitter||$('enable-vault-form').querySelector('button');button.disabled=true;try{await createVault(pass);e.target.reset();renderVaultControls();status('vault-status','Encrypted app lock enabled. Keep your passphrase safe—it cannot be recovered.')}catch{status('vault-status','Encryption could not be enabled on this browser.',true)}finally{button.disabled=false}};
+$('unlock-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter||$('unlock-form').querySelector('button');button.disabled=true;try{await unlockVault($('unlock-passphrase').value);setLockedUI(false);$('unlock-passphrase').value='';status('unlock-status','');render()}catch{status('unlock-status','Incorrect passphrase or damaged encrypted data.',true)}finally{button.disabled=false}};
+$('lock-now').onclick=async()=>{await vaultWriteChain;data=blank();ingredients=[];diaryNotice='';shownFoods=[];vaultKey=null;vaultSalt=null;clearForm();setLockedUI(true)};
+$('disable-vault').onclick=async()=>{if(!confirm('Turn off app lock and store the diary unencrypted in this browser?'))return;await vaultWriteChain;try{localStorage.setItem(storageKey,JSON.stringify(data));localStorage.removeItem(vaultStorageKey);vaultRecord=null;vaultKey=null;vaultSalt=null;renderVaultControls();status('vault-status','App lock turned off. Diary data is now stored unencrypted on this device.')}catch{status('vault-status','Could not turn off app lock.',true)}};
+function usdaNutrition(food){
+ const rows=Array.isArray(food?.foodNutrients)?food.foodNutrients:[];
+ function get(ids,unit){
+  for(const id of ids){
+   const row=rows.find(n=>Number(n?.nutrientId??n?.nutrient?.id)===id&&String(n?.unitName??n?.nutrient?.unitName).toUpperCase()===unit&&validNum(n?.value??n?.amount));
+   if(row)return Number(row.value??row.amount);
+  }return null;
+ }
+ return {calories:get([1008,2048,2047],'KCAL'),protein:get([1003],'G'),carbs:get([1005],'G'),fat:get([1004],'G'),fiber:get([1079],'G')};
+}
+function normalizeFood(food){
+ if(!food||!Number.isInteger(Number(food.fdcId))||!String(food.description||'').trim())return null;
+ const nutrients=usdaNutrition(food);
+ if(nutrients.calories===null)return null;
+ return {id:Number(food.fdcId),name:String(food.description).trim().slice(0,140),dataType:String(food.dataType||''),...nutrients};
+}
+const builtInFoods=[
+ {id:'local-apple',name:'Apple, raw',dataType:'Built-in common serving',servingLabel:'1 medium apple',base:1,unit:'serving',calories:95,protein:.5,carbs:25,fat:.3,fiber:4.4},
+ {id:'local-banana',name:'Banana',dataType:'Built-in common serving',servingLabel:'1 medium banana',base:1,unit:'serving',calories:105,protein:1.3,carbs:27,fat:.4,fiber:3.1},
+ {id:'local-blueberries',name:'Blueberries',dataType:'Built-in common serving',servingLabel:'1 cup',base:1,unit:'serving',calories:84,protein:1.1,carbs:21.4,fat:.5,fiber:3.6},
+ {id:'local-strawberries',name:'Strawberries',dataType:'Built-in common serving',servingLabel:'1 cup halves',base:1,unit:'serving',calories:49,protein:1,carbs:11.7,fat:.5,fiber:3},
+ {id:'local-orange',name:'Orange',dataType:'Built-in common serving',servingLabel:'1 medium orange',base:1,unit:'serving',calories:62,protein:1.2,carbs:15.4,fat:.2,fiber:3.1},
+ {id:'local-mango',name:'Mango',dataType:'Built-in common serving',servingLabel:'1 cup pieces',base:1,unit:'serving',calories:99,protein:1.4,carbs:24.7,fat:.6,fiber:2.6},
+ {id:'local-grapes',name:'Grapes',dataType:'Built-in common serving',servingLabel:'1 cup',base:1,unit:'serving',calories:104,protein:1.1,carbs:27.3,fat:.2,fiber:1.4},
+ {id:'local-dates',name:'Dates',dataType:'Built-in common serving',servingLabel:'1 Medjool date',base:1,unit:'serving',calories:66,protein:.4,carbs:18,fat:0,fiber:1.6},
+ {id:'local-watermelon',name:'Watermelon',dataType:'Built-in common serving',servingLabel:'1 cup diced',base:1,unit:'serving',calories:46,protein:.9,carbs:11.5,fat:.2,fiber:.6},
+ {id:'local-avocado',name:'Avocado',dataType:'Built-in common serving',servingLabel:'approximately 75 g avocado',base:1,unit:'serving',calories:120,protein:1.5,carbs:6.4,fat:11,fiber:5},
+ {"id":"local-reference-0","name":"White rice, cooked","dataType":"Offline USDA reference","base":100,"unit":"g","calories":130,"protein":2.69,"carbs":28.17,"fat":0.28,"fiber":0.4,"aliases":["rice","cooked rice","white rice","cooked white rice","plain rice","plain cooked rice","white rice boiled","boiled white rice"],"notes":"USDA SR Legacy · NDB 20045. Plain long-grain rice; no added oil or butter."},
+ {"id":"local-reference-1","name":"Brown rice, cooked","dataType":"Offline USDA reference","base":100,"unit":"g","calories":123,"protein":2.74,"carbs":25.58,"fat":0.97,"fiber":1.6,"aliases":["rice","cooked rice","brown rice","cooked brown rice","plain rice","plain cooked rice","brown rice boiled","boiled brown rice"],"notes":"USDA SR Legacy · NDB 20037. Plain long-grain rice; no added oil or butter."},
+ {"id":"local-reference-2","name":"White rice, dry","dataType":"Offline USDA reference","base":100,"unit":"g","calories":365,"protein":7.13,"carbs":79.95,"fat":0.66,"fiber":1.3,"aliases":["rice","white rice","dry rice","raw rice","uncooked rice","dry white rice","raw white rice","white rice raw","uncooked white rice","white rice uncooked"],"notes":"USDA SR Legacy · NDB 20044. Dry, uncooked long-grain rice."},
+ {"id":"local-reference-3","name":"Brown rice, dry","dataType":"Offline USDA reference","base":100,"unit":"g","calories":367,"protein":7.54,"carbs":76.25,"fat":3.2,"fiber":3.6,"aliases":["rice","brown rice","dry rice","raw rice","uncooked rice","dry brown rice","raw brown rice","brown rice raw","uncooked brown rice","brown rice uncooked"],"notes":"USDA SR Legacy · NDB 20036. Dry, uncooked long-grain rice."},
+ {"id":"local-reference-4","name":"Pear, raw","dataType":"Offline USDA reference","base":100,"unit":"g","calories":57,"protein":0.36,"carbs":15.23,"fat":0.14,"fiber":3.1,"aliases":["pear","pears","raw pear"],"notes":"USDA SR Legacy · FDC 169118. Edible portion."},
+ {"id":"local-reference-5","name":"Pineapple, raw","dataType":"Offline USDA reference","base":100,"unit":"g","calories":50,"protein":0.54,"carbs":13.12,"fat":0.12,"fiber":1.4,"aliases":["pineapple","raw pineapple"],"notes":"USDA SR Legacy · FDC 169124. Edible portion."},
+ {"id":"local-reference-6","name":"Peach, raw","dataType":"Offline USDA reference","base":100,"unit":"g","calories":39,"protein":0.91,"carbs":9.54,"fat":0.25,"fiber":1.5,"aliases":["peach","peaches","raw peach"],"notes":"USDA SR Legacy · NDB 09236. Edible portion."},
+ {"id":"local-reference-7","name":"Raspberries, raw","dataType":"Offline USDA reference","base":100,"unit":"g","calories":52,"protein":1.2,"carbs":11.94,"fat":0.65,"fiber":6.5,"aliases":["raspberry","raspberries","raw raspberries"],"notes":"USDA SR Legacy · NDB 09302. Edible portion."},
+ {"id":"local-reference-8","name":"Kiwi, green, raw","dataType":"Offline USDA reference","base":100,"unit":"g","calories":61,"protein":1.14,"carbs":14.66,"fat":0.52,"fiber":3,"aliases":["kiwi","kiwifruit","green kiwi","raw kiwi"],"notes":"USDA SR Legacy · NDB 09148. Edible portion."},
+ {"id":"local-reference-9","name":"Yogurt, plain, whole milk","dataType":"Offline USDA reference","base":100,"unit":"g","calories":61,"protein":3.47,"carbs":4.66,"fat":3.25,"fiber":0,"aliases":["yogurt","yoghurt","plain yogurt","regular yogurt","whole milk yogurt","full fat yogurt","plain whole milk yogurt"],"notes":"USDA SR Legacy · NDB 01116. Unsweetened regular yogurt; brand values may differ."},
+ {"id":"local-reference-10","name":"Yogurt, plain, low fat","dataType":"Offline USDA reference","base":100,"unit":"g","calories":63,"protein":5.25,"carbs":7.04,"fat":1.55,"fiber":0,"aliases":["yogurt","yoghurt","plain yogurt","regular yogurt","low fat yogurt","lowfat yogurt","plain low fat yogurt"],"notes":"USDA SR Legacy · NDB 01117. Unsweetened regular yogurt; brand values may differ."},
+ {"id":"local-reference-11","name":"Yogurt, plain, nonfat","dataType":"Offline USDA reference","base":100,"unit":"g","calories":56,"protein":5.73,"carbs":7.68,"fat":0.18,"fiber":0,"aliases":["yogurt","yoghurt","plain yogurt","regular yogurt","nonfat yogurt","fat free yogurt","plain nonfat yogurt"],"notes":"USDA SR Legacy · NDB 01118. Unsweetened regular yogurt; brand values may differ."},
+ {"id":"local-reference-12","name":"Greek yogurt, plain, whole milk","dataType":"Offline USDA reference","base":100,"unit":"g","calories":97,"protein":9,"carbs":3.98,"fat":5,"fiber":0,"aliases":["yogurt","yoghurt","plain yogurt","greek yogurt","greek yogurt plain","plain greek yogurt","whole milk greek yogurt","full fat greek yogurt"],"notes":"USDA SR Legacy · FDC 171304. Unsweetened Greek yogurt; brand values may differ."},
+ {"id":"local-reference-13","name":"Greek yogurt, plain, low fat","dataType":"Offline USDA reference","base":100,"unit":"g","calories":73,"protein":9.95,"carbs":3.94,"fat":1.92,"fiber":0,"aliases":["yogurt","yoghurt","plain yogurt","greek yogurt","greek yogurt plain","plain greek yogurt","low fat greek yogurt","2% greek yogurt"],"notes":"USDA SR Legacy · FDC 170903. Unsweetened Greek yogurt; brand values may differ."},
+ {"id":"local-reference-14","name":"Greek yogurt, plain, nonfat","dataType":"Offline USDA reference","base":100,"unit":"g","calories":59,"protein":10.19,"carbs":3.6,"fat":0.39,"fiber":0,"aliases":["yogurt","yoghurt","plain yogurt","greek yogurt","greek yogurt plain","plain greek yogurt","nonfat greek yogurt","fat free greek yogurt","0% greek yogurt"],"notes":"USDA SR Legacy · FDC 170894. Unsweetened Greek yogurt; brand values may differ."},
+ {"id":"local-reference-15","name":"White bread","dataType":"Offline USDA reference","base":100,"unit":"g","calories":266,"protein":8.85,"carbs":49.42,"fat":3.33,"fiber":2.7,"aliases":["bread","sandwich bread","white sandwich bread"],"notes":"USDA SR Legacy · FDC 174924. Commercially prepared; recipe and brand values may differ."},
+ {"id":"local-reference-16","name":"Whole wheat bread","dataType":"Offline USDA reference","base":100,"unit":"g","calories":252,"protein":12.45,"carbs":42.71,"fat":3.5,"fiber":6,"aliases":["bread","wheat bread","wholemeal bread","whole wheat sandwich bread"],"notes":"USDA SR Legacy · FDC 172688. Commercially prepared; recipe and brand values may differ."},
+ {"id":"local-reference-17","name":"Pita bread, white","dataType":"Offline USDA reference","base":100,"unit":"g","calories":275,"protein":9.1,"carbs":55.7,"fat":1.2,"fiber":2.2,"aliases":["bread","pita","pita bread","white pita","white pita bread"],"notes":"USDA SR Legacy · FDC 174915. Commercially prepared."},
+ {"id":"local-reference-18","name":"Pita bread, whole wheat","dataType":"Offline USDA reference","base":100,"unit":"g","calories":262,"protein":9.8,"carbs":55.89,"fat":1.71,"fiber":6.1,"aliases":["bread","pita","pita bread","whole wheat pita","whole wheat pita bread"],"notes":"USDA SR Legacy · FDC 174916. Commercially prepared."},
+ {"id":"local-reference-19","name":"Naan, plain","dataType":"Offline USDA reference","base":100,"unit":"g","calories":291,"protein":9.62,"carbs":50.43,"fat":5.65,"fiber":2.2,"aliases":["bread","naan","plain naan","naan bread"],"notes":"USDA SR Legacy · FDC 171845. Commercially prepared; butter naan may differ."},
+ {"id":"local-reference-20","name":"Chapati or roti, plain","dataType":"Offline USDA reference","base":100,"unit":"g","calories":297,"protein":11.25,"carbs":46.36,"fat":7.45,"fiber":4.9,"aliases":["bread","chapati","roti","plain chapati","plain roti"],"notes":"USDA SR Legacy · FDC 171844. Commercially prepared; homemade roti may differ."},
+ {"id":"local-reference-21","name":"Chicken breast, roasted, skinless","dataType":"Offline USDA reference","base":100,"unit":"g","calories":165,"protein":31.02,"carbs":0,"fat":3.57,"fiber":0,"aliases":["chicken","cooked chicken","roasted chicken","chicken roasted","chicken breast","chicken breast cooked","cooked chicken breast","chicken breast roasted","roasted chicken breast","skinless chicken breast","roasted skinless chicken breast"],"notes":"USDA SR Legacy. Meat only; without bone, breading, sauce or added oil."},
+ {"id":"local-reference-22","name":"Chicken breast, roasted, skin-on","dataType":"Offline USDA reference","base":100,"unit":"g","calories":197,"protein":29.8,"carbs":0,"fat":7.78,"fiber":0,"aliases":["chicken","cooked chicken","roasted chicken","chicken roasted","chicken breast","chicken breast cooked","cooked chicken breast","chicken breast roasted","roasted chicken breast","chicken breast with skin"],"notes":"USDA SR Legacy · FDC 171075. Edible meat and skin; no bone or added sauce."},
+ {"id":"local-reference-23","name":"Chicken thigh, roasted, skinless","dataType":"Offline USDA reference","base":100,"unit":"g","calories":179,"protein":24.76,"carbs":0,"fat":8.15,"fiber":0,"aliases":["chicken","cooked chicken","roasted chicken","chicken roasted","chicken thigh","chicken thigh cooked","cooked chicken thigh","chicken thigh roasted","roasted chicken thigh","skinless chicken thigh"],"notes":"USDA SR Legacy · FDC 172388. Meat only; without bone, breading, sauce or added oil."},
+ {"id":"local-reference-24","name":"Chicken thigh, roasted, skin-on","dataType":"Offline USDA reference","base":100,"unit":"g","calories":232,"protein":23.26,"carbs":0,"fat":14.71,"fiber":0,"aliases":["chicken","cooked chicken","roasted chicken","chicken roasted","chicken thigh","chicken thigh cooked","cooked chicken thigh","chicken thigh roasted","roasted chicken thigh","chicken thigh with skin"],"notes":"USDA SR Legacy. Edible meat and skin; no bone or added sauce."},
+ {"id":"local-reference-25","name":"Chicken drumstick, roasted, skinless","dataType":"Offline USDA reference","base":100,"unit":"g","calories":174,"protein":24.22,"carbs":0,"fat":7.8,"fiber":0,"aliases":["chicken","cooked chicken","roasted chicken","chicken roasted","chicken drumstick","drumstick","cooked chicken drumstick","roasted chicken drumstick","skinless chicken drumstick"],"notes":"USDA SR Legacy. Meat only; without bone, breading, sauce or added oil."},
+ {"id":"local-reference-26","name":"Chicken drumstick, roasted, skin-on","dataType":"Offline USDA reference","base":100,"unit":"g","calories":191,"protein":23.35,"carbs":0,"fat":10.15,"fiber":0,"aliases":["chicken","cooked chicken","roasted chicken","chicken roasted","chicken drumstick","drumstick","cooked chicken drumstick","roasted chicken drumstick","chicken drumstick with skin"],"notes":"USDA SR Legacy. Edible meat and skin; no bone or added sauce."}
+];
+function foodQueryKey(value){return value.toLowerCase().replace(/[,–-]+/g,' ').replace(/\s+/g,' ').trim()}
+function builtInMatches(query){
+ const q=foodQueryKey(query);if(!q)return [];
+ const exact=builtInFoods.filter(f=>foodQueryKey(f.name)===q);if(exact.length)return exact;
+ const fruitAliases={'blueberry':'blueberries','strawberry':'strawberries','grape':'grapes','date':'dates','apple':'apple raw','apples':'apple raw','bananas':'banana','oranges':'orange','mangoes':'mango','avocados':'avocado'};
+ const normalized=fruitAliases[q]||q;
+ return builtInFoods.filter(f=>(f.aliases||[]).some(a=>foodQueryKey(a)===q)||foodQueryKey(f.name)===normalized||f.unit==='serving'&&[foodQueryKey(f.name).replace(/ raw$/,''),foodQueryKey(f.name).replace(/ raw$/,'')+'s','raw '+foodQueryKey(f.name).replace(/ raw$/,'')].includes(q));
+}
+const categories=[
+ {name:'Fruits',icon:'🍎',foods:['Apple, raw','Banana','Blueberries','Strawberries','Orange','Mango','Grapes','Dates','Watermelon','Avocado','Pear, raw','Pineapple, raw','Peach, raw','Raspberries, raw','Kiwi, green, raw']},
+ {name:'Vegetables',icon:'🥦',foods:['Broccoli, cooked','Spinach','Carrots','Tomatoes','Cucumber','Cauliflower','Sweet potato, baked','Potato, boiled','Green beans','Mixed vegetables']},
+ {name:'Meat & seafood',icon:'🍗',foods:['Chicken breast, roasted, skinless','Chicken breast, roasted, skin-on','Chicken thigh, roasted, skinless','Chicken thigh, roasted, skin-on','Chicken drumstick, roasted, skinless','Chicken drumstick, roasted, skin-on','Ground beef, cooked','Lamb, cooked','Salmon, cooked','Shrimp, cooked','Cod, cooked','Tuna','Turkey breast','Egg, cooked']},
+ {name:'Grains & breads',icon:'🍚',foods:['White rice, cooked','Brown rice, cooked','White rice, dry','Brown rice, dry','White bread','Whole wheat bread','Naan, plain','Chapati or roti, plain','Pita bread, white','Pita bread, whole wheat','Quinoa, cooked','Pasta, cooked','Oatmeal','Tortilla']},
+ {name:'Dairy',icon:'🥛',foods:['Greek yogurt, plain, nonfat','Greek yogurt, plain, low fat','Greek yogurt, plain, whole milk','Yogurt, plain, nonfat','Yogurt, plain, low fat','Yogurt, plain, whole milk','Whole milk','2% milk','Cottage cheese','Feta cheese','Cheddar cheese','Mozzarella','Cream cheese']},
+ {name:'Desserts',icon:'🍰',foods:['Chocolate cake','Banana bread','Chocolate chip cookie','Brownie','Ice cream','Cheesecake','Rice pudding','Baklava','Kunafa']},
+ {name:'Beverages',icon:'☕',foods:['Cappuccino','Caffe latte','Espresso','Coffee, brewed','Tea, brewed','Orange juice','Chai tea','Milk tea']},
+ {name:'Nuts & snacks',icon:'🥜',foods:['Almonds','Walnuts','Pistachios','Cashews','Peanuts','Hummus','Popcorn','Trail mix','Crackers','Peanut butter']},
+ {name:'Prepared dishes',icon:'🍲',foods:['Chicken biryani','Nihari','Keema','Daal','Chicken curry','Lentil curry','Chana masala','Chicken tikka','Chicken kebab','Falafel','Taco','Burrito','Enchilada','Pizza','Pasta with tomato sauce','Chicken salad','Chicken noodle soup','Sandwich']}
+];
+function renderCategories(){
+ $('food-categories').innerHTML=categories.map((c,i)=>'<button class="category-button" type="button" data-category="'+i+'" aria-pressed="'+(i===categoryIndex)+'"><span class="category-icon" aria-hidden="true">'+c.icon+'</span>'+esc(c.name)+'</button>').join('');
+ $('food-categories').querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.category);categoryIndex=categoryIndex===i?null:i;renderCategories()});
+ const c=categories[categoryIndex];
+ $('category-foods').innerHTML=c?c.foods.map((name,i)=>'<button type="button" class="dish-choice" data-dish="'+i+'">'+esc(name)+'</button>').join(''):'';
+ $('category-note').textContent=categoryIndex===8?'Prepared dishes are search suggestions; some regional recipes may not have an exact match. Choose the closest preparation or use your own recipe.':c?'Select a food. Built-in foods work offline; other foods use USDA search.':'Choose a category or search directly, then log the food you ate.';
+ $('category-foods').querySelectorAll('[data-dish]').forEach(b=>b.onclick=()=>{const name=c.foods[Number(b.dataset.dish)],local=builtInFoods.find(f=>f.name===name);$('food-query').value=name;if(local){renderFoodResults([local]);status('food-search-status','Showing a built-in food. Enter the amount you ate; no USDA connection required.');$('food-search-results').scrollIntoView({behavior:'smooth',block:'nearest'})}else if(!$('food-search-button').disabled)searchFood()});
+}
+function usdaReference(food){const local=String(food.id).startsWith('local-');return normalizeReference({name:food.name,source:local?'Built-in common food':'USDA FoodData Central',notes:local?(food.notes||food.servingLabel||'Common serving'):'USDA FDC ID '+food.id+'; '+food.dataType,base:local?food.base:100,unit:local?food.unit:'g',...Object.fromEntries(keys.map(k=>[k,food[k]]))})}
+function favoriteIndex(ref){return data.favorites.findIndex(x=>referenceKey(x)===referenceKey(ref))}
+function toggleFavorite(ref){
+ if(!ref)return false;
+ const i=favoriteIndex(ref);
+ if(i>=0)data.favorites.splice(i,1);else data.favorites.push(ref);
+ if(!save()){if(i>=0)data.favorites.splice(i,0,ref);else data.favorites.pop();return false}renderFavorites();renderFoodResults(shownFoods);return i<0;
+}
+function portionEntry(ref,amount,unit){
+ const quantity=Number(amount),convertedWeight=servingWeight(ref);
+ const weighted=['g','oz'].includes(unit),base=weighted&&ref.unit==='serving'?convertedWeight:ref.base,referenceUnit=weighted&&ref.unit==='serving'?'g':ref.unit;
+ if(!validPortion(base,quantity,referenceUnit,unit))return null;
+ const ratio=referenceUnit==='serving'?quantity/base:grams(quantity,unit)/grams(base,referenceUnit);
+ const values=Object.fromEntries(keys.map(k=>[k,ref[k]]));
+ const n=Object.fromEntries(keys.map(k=>[k,ref[k]===null?null:rounded(ref[k]*ratio)]));
+ if(!Number.isFinite(n.calories)||keys.some(k=>n[k]!==null&&!Number.isFinite(n[k])))return null;
+ const weight=weighted?normalizeWeight({base,unit:referenceUnit,amount:quantity,amountunit:unit,values}):null;
+ return {name:ref.name,source:ref.source,notes:ref.notes,portion:amount+' '+unit,...(weight?{weight}:{}),...n};
+}
+function foodCard(ref,basis,extra){
+ const common=servingWeight(ref),servings=ref.unit==='serving',weightOptions=!servings||common,unitOptions=(servings?'<option value="serving">Servings</option>':'')+(weightOptions?'<option value="g">Grams (g)</option><option value="oz">Ounces (oz)</option>':'');
+ return '<div class="food-result direct-food"><div class="fit"><b>'+esc(ref.name)+'</b><div class="muted">'+esc(basis)+(common?' · approx. '+common+' g per serving':'')+'</div></div><div class="direct-controls"><label>Amount eaten<input class="direct-amount" aria-label="Amount eaten for '+esc(ref.name)+'" type="number" min="0.001" step="any" inputmode="decimal" value="'+(servings?'1':'')+'" placeholder="Enter amount"></label><label>Unit<select class="direct-unit" aria-label="Unit for '+esc(ref.name)+'">'+unitOptions+'</select></label><button type="button" class="direct-log">Log food</button></div><p class="direct-feedback muted" role="status"></p><div class="flex">'+extra+'<button type="button" class="plain tiny direct-manual">Use in manual entry</button><button type="button" class="plain tiny direct-recipe">Use in recipe</button></div></div>';
+}
+function bindFoodCards(container,refs){
+ $(container).querySelectorAll('.direct-food').forEach((card,i)=>{
+  const ref=refs[i],amount=card.querySelector('.direct-amount'),unit=card.querySelector('.direct-unit'),feedback=card.querySelector('.direct-feedback');
+  const entry=()=>portionEntry(ref,amount.value,unit.value);
+  const update=()=>{const m=entry();feedback.textContent=m?fmt(m.calories)+' kcal · Protein '+fmt(m.protein)+' g · Carbs '+fmt(m.carbs)+' g · Fat '+fmt(m.fat)+' g · Fiber '+fmt(m.fiber)+' g':'Enter the amount you ate.';feedback.classList.remove('error')};
+  amount.oninput=update;unit.onchange=()=>{amount.value='';update();amount.focus()};update();
+  const valid=()=>{const m=entry();if(!m){feedback.textContent='Enter a valid amount first.';feedback.classList.add('error');amount.focus()}return m};
+  card.querySelector('.direct-log').onclick=()=>{const m=valid();if(m)commitFood(m)};
+  card.querySelector('.direct-manual').onclick=()=>{
+   const known=servingWeight(ref),weightable=ref.unit!=='serving'||!!known,m=entry();
+   const enteredWeight=$('unit').value!=='serving'?$('amount').value:'',enteredUnit=$('amountunit').value;
+   $('name').value=ref.name;$('source').value=Array.from($('source').options).some(x=>x.value===ref.source)?ref.source:'Manual entry';$('notes').value=ref.notes||'';$('portion').value='';
+   if(weightable){const chosen=m?.weight;applyWeightedReference(ref,enteredWeight||chosen?.amount||'',enteredWeight?enteredUnit:chosen?.amountunit||'g')}
+   else{manualCustom=false;matchedFood='';setDirectPortion();keys.forEach(k=>$('m'+k).value=(m?m[k]:ref[k])??'');if(m)$('portion').value=m.portion}
+   updateCalculation();status('log-status',weightable?'Nutrition found. Review the calculated portion and save.':'Nutrition filled in for a serving.');$('food-entry-panel').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+
+  card.querySelector('.direct-recipe').onclick=()=>{const m=valid();if(m){ingredients.push(m);show('recipes')}};
+ });
+}
+function renderFavorites(){
+ $('favorite-count').textContent='('+data.favorites.length+')';
+ $('favorite-list').innerHTML=data.favorites.length?data.favorites.map((f,i)=>foodCard(f,fmt(f.calories)+' kcal per '+fmt(f.base)+' '+f.unit+' · '+f.source,'<button class="favorite-button" type="button" data-fremove="'+i+'">Remove favorite</button>')).join(''):'<p class="empty">Save a food from search results or the food form to reuse it here.</p>';
+ bindFoodCards('favorite-list',data.favorites);
+ $('favorite-list').querySelectorAll('[data-fremove]').forEach(b=>b.onclick=()=>toggleFavorite(data.favorites[Number(b.dataset.fremove)]));
+}
+function readReference(){
+ const ref=normalizeReference({name:$('name').value,source:$('source').value,notes:$('notes').value,base:$('unit').value==='serving'?1:$('base').value,unit:$('unit').value,...Object.fromEntries(keys.map(k=>[k,num($('m'+k).value)]))});
+ if(!ref||keys.some(k=>$('m'+k).value!==''&&!validNum($('m'+k).value)))return null;
+ return ref;
+}
+$('save-favorite').onclick=()=>{
+ const ref=readReference();if(!ref){status('log-status','Enter a food name and valid nutrition values first.',true);return}
+ if(favoriteIndex(ref)>=0){status('log-status','This food is already in your favorites.');return}
+ if(toggleFavorite(ref)){$('favorite-section').open=true;status('log-status','Food saved to My favorites.')}else status('log-status','Could not save the favorite locally.',true);
+};
+function renderFoodResults(foods){
+ shownFoods=foods;
+ const refs=foods.map(usdaReference);
+ $('food-search-results').innerHTML=foods.map((f,i)=>{
+  const ref=refs[i],favorite=favoriteIndex(ref)>=0,basis=f.unit==='serving'?(f.servingLabel||'1 serving'):'100 g';
+  return foodCard(ref,fmt(f.calories)+' kcal per '+basis+' · '+f.dataType,'<button type="button" class="favorite-button" data-usda-favorite="'+i+'" aria-pressed="'+favorite+'">'+(favorite?'★ Favorite':'☆ Favorite')+'</button>');
+ }).join('');
+ bindFoodCards('food-search-results',refs);
+ $('food-search-results').querySelectorAll('[data-usda-favorite]').forEach(btn=>btn.onclick=()=>toggleFavorite(refs[Number(btn.dataset.usdaFavorite)]));
+}
+$('usda-key').value=usdaKey;
+$('usda-key-form').onsubmit=e=>{
+ e.preventDefault();const k=$('usda-key').value.trim();
+ if(k&&!/^[a-zA-Z0-9_-]+$/.test(k)){status('usda-key-status','Check the key and try again.',true);return}
+ usdaKey=k;foodCache.clear();let stored=true;
+ try{if(k)sessionStorage.setItem(usdaKeyStorage,k);else sessionStorage.removeItem(usdaKeyStorage);localStorage.removeItem('nourishAccessTokenV1');aiToken=''}catch{stored=false}
+ status('usda-key-status',k?(stored?'Personal key saved for this browser session.':'Key is available until the page reloads.'):'Using the free demonstration key.');
+};
+async function searchFood(){const query=$('food-query').value.trim();if(!query)return;
+ const button=$('food-search-button'),cacheId=query.toLowerCase().replace(/\s+/g,' ');button.disabled=true;shownFoods=[];$('food-search-results').replaceChildren();status('food-search-status','Searching USDA…');
+ const localFoods=builtInMatches(query);if(localFoods.length){renderFoodResults(localFoods);status('food-search-status','Showing built-in foods. Choose the matching preparation; no USDA connection required.');button.disabled=false;return}
+ try{
+  let foods=foodCache.get(cacheId);
+  if(!foods){
+   const params=new URLSearchParams({query,pageSize:'25',dataType:'Foundation,SR Legacy,Survey (FNDDS)'});
+   const response=await fetch('https://api.nal.usda.gov/fdc/v1/foods/search?'+params.toString(),{headers:{'X-Api-Key':usdaKey||'DEMO_KEY'},referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
+   if(response.status===429){status('food-search-status','Search limit reached. Wait and retry, or go to Settings → Food database access to add a free personal API key.',true);return}
+   if(response.status===401||response.status===403){status('food-search-status','USDA could not authorize this request. Check your key in Settings → Food database access.',true);return}
+   if(!response.ok)throw Error('USDA request failed');
+   const result=await response.json();foods=(Array.isArray(result.foods)?result.foods:[]).map(normalizeFood).filter(Boolean);
+   if(foodCache.size>=50)foodCache.delete(foodCache.keys().next().value);
+   if(foods.length)foodCache.set(cacheId,foods);
+  }
+  renderFoodResults(foods);
+  status('food-search-status',foods.length?'Log a matching food directly or search again.':'No matching foods with energy data. Try simpler words or specify raw/cooked.');
+ }catch(e){status('food-search-status','USDA search could not connect. Try a built-in food or saved favorite. Foods not in the offline database need a known nutrition reference.',true)}
+ finally{button.disabled=false}
+}
+$('food-search-button').onclick=searchFood;
+$('food-search-form').onsubmit=e=>{e.preventDefault();searchFood()};
+$('recent-more').onclick=()=>{$('recent-more').dataset.expanded=String($('recent-more').dataset.expanded!=='true');render()};
+function openEntry(mode){$('entry-details').open=true;$('save-actions').hidden=false;if(mode!=='manual'){$('packaged-tools').open=true;$(mode==='barcode'?'barcode':'ocr-text').focus()}else $('mcalories').focus()}
+$('open-manual').onclick=()=>openEntry('manual');$('open-barcode').onclick=()=>openEntry('barcode');$('open-label').onclick=()=>openEntry('label');
+function renderWater(d){
+ const entries=d.water||[], goal=data.waterGoal||64,total=entries.reduce((a,b)=>a+b,0), round=x=>Math.round(x*10)/10;
+ $('water-summary').textContent=round(total)+' / '+goal+' oz · '+Math.round(total/goal*100)+'%';
+ $('water-progress').max=goal;$('water-progress').value=Math.min(total,goal);
+ $('water-remaining').textContent=round(Math.max(0,goal-total))+' oz remaining';$('water-goal').value=goal;
+ $('water-entries').replaceChildren();entries.forEach((amount,i)=>{const row=document.createElement('div');row.className='entry';const label=document.createElement('span');label.textContent=round(amount)+' oz';const b=document.createElement('button');b.type='button';b.textContent='Remove';b.className='tiny';b.onclick=()=>{ensure().water.splice(i,1);persistWater()};row.append(label,b);$('water-entries').append(row)});
+}
+async function persistWater(){const queued=save(),ok=queued&&vaultKey?await vaultWriteChain:queued;render();$('water-status').textContent=ok?'Saved.':'Could not save. Export a backup.';}
+function addWater(amount){if(!Number.isFinite(amount)||amount<=0||amount>300){$('water-status').textContent='Enter a positive amount up to 300 oz.';return;} (ensure().water??=[]).push(amount);persistWater();}
+$('log-water').onclick=()=>{$('water-fold').open=true;};
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>addWater(Number(b.dataset.water)));
+$('water-custom').onsubmit=e=>{e.preventDefault();const n=Number($('water-amount').value),u=$('water-unit').value;addWater(u==='ml'?n/29.5735295625:u==='l'?n*1000/29.5735295625:n);$('water-amount').value='';};
+$('water-goal-form').onsubmit=e=>{e.preventDefault();const n=Number($('water-goal').value);if(Number.isFinite(n)&&n>=1&&n<=300){data.waterGoal=n;persistWater();}};
+renderCategories();setUnits();updateCalculation();setLockedUI(!!vaultRecord);render();
+
+const aiTokenKey='nourishAccessTokenV1';
+let aiToken='';try{aiToken=localStorage.getItem(aiTokenKey)||''}catch{}
+$('ai-token-status').textContent=aiToken?'Access token configured.':'No access token configured.';
+$('ai-save-token').onclick=()=>{const t=$('ai-token').value.trim();if(t.length<32){status('ai-token-status','Enter your full access token.',true);return}try{localStorage.setItem(aiTokenKey,t);aiToken=t;$('ai-token').value='';status('ai-token-status','Access token saved.')}catch{status('ai-token-status','Unable to save token.',true)}};
+$('ai-remove-token').onclick=()=>{localStorage.removeItem(aiTokenKey);aiToken='';$('ai-token').value='';status('ai-token-status','Access token removed.')};
+let aiGeneration=0;
+function clearAI(){aiGeneration++;$('simple-results').hidden=true;$('ai-breakdown').open=false;$('ai-items').replaceChildren();$('ai-items').hidden=true;status('ai-status','')}
+$('name').addEventListener('input',clearAI);
+$('meal').addEventListener('reset',clearAI);
+$('ai-calculate').onclick=async()=>{
+ const food=$('name').value.trim();if(!food){status('ai-status','Describe your food first.',true);return}if(!aiToken){status('ai-status','Add your access token in Settings → AI nutrition access.',true);return}
+ clearAI();const generation=aiGeneration;const button=$('ai-calculate');button.disabled=true;status('ai-status','Estimating nutrition…');
+ try{const r=await fetch('https://nourish-api.n-ali1.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+aiToken},body:JSON.stringify({food}),signal:AbortSignal.timeout(60000)});const result=await r.json();if(generation!==aiGeneration||$('name').value.trim()!==food||!$('lock-screen').hidden)return;if(!r.ok||!result.success)throw Error(r.status===401?'Access token rejected. Check Settings.':r.status===429?'AI quota reached. Try later.':result.error||'AI request failed.');
+ if(!Array.isArray(result.items)||!result.items.length||result.items.length>30||result.items.some(i=>!i||typeof i.name!=='string'||typeof i.portion!=='string'||keys.some(k=>!Number.isFinite(i[k])||i[k]<0)))throw Error('Invalid nutrition response.');
+ setDirectPortion();$('source').value='Gemini AI estimate';const panel=$('ai-items');panel.hidden=false;$('simple-results').hidden=false;$('entry-details').open=false;$('save-actions').hidden=false;const heading=document.createElement('p');heading.textContent='Estimated portions — adjust multipliers if needed.';panel.append(heading);const factors=[];
+ const recalc=()=>{keys.forEach(k=>$('m'+k).value=rounded(result.items.reduce((a,i,j)=>a+i[k]*Number(factors[j].value||0),0)));$('portion').value=result.items.map((i,j)=>factors[j].value+' × '+i.portion).join('; ').slice(0,60);updateCalculation()};
+ result.items.forEach(i=>{const label=document.createElement('label');label.textContent=i.name+' · '+i.portion+' · '+i.calories+' kcal';const input=document.createElement('input');input.type='number';input.min='0';input.max='100';input.step='0.25';input.value='1';input.addEventListener('input',()=>{if(input.value!==''&&input.validity.valid)recalc()});factors.push(input);label.append(input);panel.append(label);const note=document.createElement('small');note.textContent=i.assumption||'';panel.append(note)});$('notes').value=String(result.notes||'').slice(0,200);recalc();status('ai-status','Estimate ready. Review portions and nutrition before saving.');
+ }catch(e){if(generation===aiGeneration)status('ai-status',e.message||'Unable to connect to AI.',true)}finally{button.disabled=false}
+};
+</script>
+</body>
+</html>
